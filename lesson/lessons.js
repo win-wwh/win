@@ -10,6 +10,7 @@ window.LESSONS=[
  {icon:"🙋",t:"よくある 質問と 答えかた",s:"まちがえやすい ところ 13問",url:"kazoku/qa.html"},
  {icon:"📒",t:"授業の 記録",s:"日づけ・生徒・やった ところ・宿題",url:"kazoku/kiroku.html"},
  {send:1,icon:"🖨",t:"生徒用 スライド PDF（印刷用 20ページ）",s:"A4・1ページに 2枚・本の ページ番号つき",url:"kazoku/seito.pdf"},
+ {send:1,icon:"🖨",t:"まとめシート PDF（A4 1枚）",s:"図・ことば・数字が 1枚に",url:"kazoku/matome.pdf"},
  {send:1,icon:"📖",t:"生徒用 スライド",s:"🔊 読み上げつき・先生メモなし",url:"kazoku/seito.html"},
  {send:1,icon:"🎮",t:"ゲーム（3つ）",s:"親等タッチ・ことばペア・○✕スピード",url:"kazoku/game.html"},
  {send:1,icon:"📚",t:"試験に 出る ことば（48語）",s:"説明1〜4ごと・テスト・結果を 送れる",url:"kazoku/kotoba.html"},

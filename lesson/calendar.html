@@ -5,7 +5,7 @@
 .mm{font-family:"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;color:#6741d9;font-size:13px;line-height:1.7;display:block}
 .wrap{max-width:680px;margin:auto;padding:14px 14px 50px}a.back{color:#2f9e8f;font-weight:800;text-decoration:none}
 h1{font-size:23px;margin:6px 0 2px}.sub{color:#5c6b6b;font-size:13px;line-height:1.7;margin-bottom:12px}
-.cd{background:#1c7ed6;color:#fff;border-radius:18px;padding:14px;text-align:center;margin-bottom:12px}.cd b{font-size:40px;display:block}
+.cd{background:#1c7ed6;color:#fff;border-radius:18px;padding:14px;text-align:center;margin-bottom:12px}.cd b{font-size:40px;display:block}.today{display:inline-block;background:#fff;color:#1c7ed6;font-weight:900;border-radius:20px;padding:3px 12px;margin-bottom:6px;font-size:14px}.cts{display:flex;gap:6px;margin-top:10px}.ct2{flex:1;background:#ffffff26;border-radius:12px;padding:6px 2px;line-height:1.25}.ct2 span{font-size:18px;display:block}.ct2 small{font-size:10.5px;display:block;opacity:.9}.cd .ct2 b{font-size:15px;display:block}
 .m{display:flex;gap:10px;background:#fff;border-radius:16px;padding:12px;margin-bottom:9px;box-shadow:0 2px 8px #0000000d;border-left:7px solid #ced4da}
 .m.now{border-left-color:#f59f00;background:#fffbea}.m.done{opacity:.6}
 .m .d{flex:none;width:78px;font-weight:900;font-size:15px;line-height:1.3}.m .d small{display:block;font-weight:700;color:#7a8888;font-size:11px}
@@ -125,7 +125,7 @@ function bkHTML(x){const B=[["📘 国試ナビ","n"],["📗 QB","q"],["📕 過
 let BKS={};try{BKS=JSON.parse(localStorage.getItem("cal-books")||"{}")}catch(e){}
 function BK(x,k){const v=(BKS[x[0]]||{})[k];return v!=null?v:(k==="n"&&x[3]?x[3]:"")}
 function setBK(t,k,v){(BKS[t]=BKS[t]||{})[k]=v.trim();try{localStorage.setItem("cal-books",JSON.stringify(BKS))}catch(e){}}
-function setCfg(){CFG.dow=+document.getElementById("cdow").value;CFG.pace=+document.getElementById("cpace").value;CFG.dow2=+document.getElementById("cdow2").value;CFG.min=+document.getElementById("cmin").value;try{localStorage.setItem("cal-cfg",JSON.stringify(CFG))}catch(e){}render()}
+function setCfg(){setTimeout(cdRender,0);CFG.dow=+document.getElementById("cdow").value;CFG.pace=+document.getElementById("cpace").value;CFG.dow2=+document.getElementById("cdow2").value;CFG.min=+document.getElementById("cmin").value;try{localStorage.setItem("cal-cfg",JSON.stringify(CFG))}catch(e){}render()}
 const now=new Date(Date.now()+9*36e5).toISOString().slice(0,7);
 function render(){document.getElementById("cdow").value=CFG.dow;document.getElementById("cpace").value=CFG.pace;document.getElementById("cdow2").value=CFG.dow2;document.getElementById("cmin").value=CFG.min;{const n=M.reduce((s,m)=>s+slots(m[0]).length,0);const h=CFG.min*n/60;document.getElementById("tot").textContent=CFG.min?"📊 1年間： "+n+"回 × "+CFG.min+"分 ＝ 約 "+(Math.round(h*10)/10)+"時間"+(CFG.dow<0?"（曜日が 決まると 正しい 回数に なります）":""):""}document.getElementById("d2w").style.display=CFG.pace===0?"inline":"none";
 document.getElementById("btabs").innerHTML=[["all","📚 全部","#334"],["n","📘 国試ナビ",BOOK.n.c],["q","📗 QB",BOOK.q.c],["k","📕 過去7年",BOOK.k.c]].map(t=>'<button class="'+(VIEW===t[0]?"on":"")+'" style="'+(VIEW===t[0]?"background:"+t[2]+";border-color:"+t[2]:"border-color:"+t[2]+";color:"+t[2])+'" onclick="setView(\''+t[0]+'\')">'+t[1]+'</button>').join("");
@@ -134,6 +134,11 @@ return `<div class="m ${({A:"pa",B:"pb",C:"pcc",G:"pg"})[(m[3].find(t=>t[0]!=="X
 <div class="cls">${sl.map(r=>`<div class="cl"><div class="cd2">${r.lab}</div><div class="cb">${timeHTML(r)}${r.items.map(x=>`<div class="ct">${x[0]}</div><div class="cn">${x[1]}</div>${x[0]==="復習・問題"?(x[4]?`<div class="cq"><a href="${x[4]}/mondai.html?menu">📝 問題</a><a href="${x[4]}/kotoba.html">📚 言葉</a></div>`:""):bkHTML(x)+(x[2]?`<div class="cq"><a href="${x[2]}/">📖 授業</a><a href="${x[2]}/mondai.html?menu">📝 問題</a><a href="${x[2]}/print-kotoba.pdf">① 言葉</a><a href="${x[2]}/print-setsumei.pdf">② 説明</a><a href="${x[2]}/print-mondai.pdf">③ 問題</a><a href="${x[2]}/print-shukudai.pdf">④ 宿題</a></div>`:`<div class="cw">⏳ 準備中</div>`)}`).join("")}</div></div>`).join("")}</div>
 ${k.length?`<details class="pt"><summary>📌 試験に 出る 大事な ポイント</summary>${k.map(x=>`<div class="ptt">${x}</div><span class="mm">${POINTS[x].mm}</span><ul>${POINTS[x].p.map(t=>`<li>${t}</li>`).join("")}</ul>`).join("")}</details>`:""}</div></div>`}).join("")}
 render();
-const d=Math.ceil((Date.parse("2028-01-23")-Date.now())/864e5);
-document.getElementById("cd").innerHTML=`2028年1月の 試験まで（目安）<b>あと 約${d}日</b><span style="font-size:13px">ပြင်ဆင်ချိန် ရက်</span>`;
+function cdRender(){const t=new Date();const T=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate());const dd=x=>Math.round((Date.parse(x)-T)/864e5);
+ const ex=dd("2028-01-23");let all=[];if(CFG.dow>=0)M.forEach(m=>{const ds=datesIn(m[0]);if(ds)all.push(...ds.map(d=>d.getTime()))});
+ const left=all.filter(x=>x>=T).length,first=all.length?Math.min(...all):Date.parse("2027-01-01");const st=Math.round((first-T)/864e5);const ap=dd("2027-08-01");
+ const tile=(i,a,b)=>`<div class="ct2"><span>${i}</span><small>${a}</small><b>${b}</b></div>`;
+ document.getElementById("cd").innerHTML=`<div><span class="today">📅 今日：${t.getFullYear()}年${t.getMonth()+1}月${t.getDate()}日（${DOW[t.getDay()]}）</span></div><div>2028年1月の 試験まで（目安）</div><b>あと 約${ex}日</b><span style="font-size:13px">約 ${Math.floor(ex/7)}週間 ・ ပြင်ဆင်ချိန် ${ex} ရက်</span>
+ <div class="cts">${tile("🏁",st>0?"授業 スタートまで":"授業",st>0?"あと "+st+"日":"スタート済み")}${tile("✍️","申し込み（8月）まで",ap>0?"あと 約"+ap+"日":"確認！")}${tile("📚","残りの 授業",CFG.dow>=0?left+"回":"⚙️ 曜日を えらぶ")}</div>`}
+cdRender();
 </script></body></html>

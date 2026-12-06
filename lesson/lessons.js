@@ -9,6 +9,7 @@ window.LESSONS=[
  {icon:"👥",t:"みんなで あそぶ（ルームを 作る）",s:"Zoomの チャットに リンク → みんなで 答えて 全員の 答えを 見る",url:"kazoku/minna.html"},
  {icon:"🙋",t:"よくある 質問と 答えかた",s:"まちがえやすい ところ 13問",url:"kazoku/qa.html"},
  {icon:"📒",t:"授業の 記録",s:"日づけ・生徒・やった ところ・宿題",url:"kazoku/kiroku.html"},
+ {send:1,icon:"📦",t:"授業前 プリント PDF（言葉・説明・問題・宿題）",s:"A4 17ページ・答えは 最後の ページ",url:"kazoku/packet.pdf"},
  {send:1,icon:"🖨",t:"生徒用 スライド PDF（印刷用 20ページ）",s:"A4・1ページに 2枚・本の ページ番号つき",url:"kazoku/seito.pdf"},
  {send:1,icon:"🖨",t:"まとめシート PDF（A4 1枚）",s:"図・ことば・数字が 1枚に",url:"kazoku/matome.pdf"},
  {send:1,icon:"📖",t:"生徒用 スライド",s:"🔊 読み上げつき・先生メモなし",url:"kazoku/seito.html"},

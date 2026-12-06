@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>授業の 前に 配る プリント</title><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f6;color:#1f2a2a;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.mm{font-family:"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;color:#6741d9;font-size:12.5px;line-height:1.6;display:block}
+.wrap{max-width:680px;margin:auto;padding:14px 14px 50px}a.back{color:#2f9e8f;font-weight:800;text-decoration:none}
+h1{font-size:22px;margin:6px 0 2px}.sub{color:#5c6b6b;font-size:13px;line-height:1.7;margin-bottom:10px}
+.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#f3f7f6;padding:8px 0}
+.tabs a{display:flex;flex-direction:column;align-items:center;border:2.5px solid var(--c);color:var(--c);background:#fff;border-radius:12px;padding:6px 2px;text-decoration:none;font-weight:900;font-size:13px;line-height:1.2}.tabs a span{font-size:20px}.tabs a.on{background:var(--c);color:#fff}
+.hd{border-radius:16px;color:#fff;padding:12px 14px;margin:4px 0 10px}.hd b{font-size:20px;display:block}.hd small{font-size:12.5px;opacity:.95;line-height:1.6;display:block}
+.prog{background:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:13.5px;margin-bottom:8px}.bar{height:8px;background:#edf2f1;border-radius:4px;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%}
+.mon{background:#fff;border-radius:14px;margin-bottom:8px;box-shadow:0 2px 8px #0000000d;overflow:hidden}.mon .mh{padding:8px 12px;font-weight:900;font-size:14.5px;border-bottom:1px solid #edf2f1}.mon .mh small{color:#7a8888;font-weight:700;margin-left:6px}
+.u{display:flex;align-items:center;gap:8px;padding:9px 12px;border-top:1px dashed #edf2f1}.u:first-of-type{border-top:none}.u .t{flex:1;font-size:14px;font-weight:800;line-height:1.4}.u .t small{display:block;color:#7a8888;font-weight:600;font-size:11.5px}
+.u a.pdf,.u button{border:none;border-radius:10px;padding:7px 10px;font-weight:800;font-size:13px;text-decoration:none;font-family:inherit;cursor:pointer}
+.u a.pdf{background:var(--c);color:#fff}.u button{background:#fff;border:2px solid var(--c);color:var(--c)}
+.wait{font-size:12px;color:#adb5bd;font-weight:800;white-space:nowrap}
+.dots{display:flex;gap:3px;margin-top:3px}.dots i{width:16px;height:16px;border-radius:4px;font-style:normal;font-size:10px;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900}
+</style></head><body><div class="wrap">
+<a class="back" href="./">‹ 先生の部屋</a>
+<h1>🖨 授業の 前に 配る プリント</h1>
+<div class="sub">先生が 教える プリント だけ。どの 授業も 4つの ルーム（言葉・説明・問題・宿題）が そろいます。<span class="mm">သင်ခန်းစာ မစခင် ကျောင်းသားတွေကို ပေးမယ့် PDF</span></div>
+<div class="tabs" id="tabs"></div>
+<div id="body"></div>
+</div>
+<script src="send.js"></script>
+<script src="plan-data.js"></script>
+<script>
+const R=[["kotoba","言葉","📚","#2f9e8f","試験に 出る 言葉・読み・ミャンマー語・意味","စကားလုံး"],["setsumei","説明","📖","#1c7ed6","先生が 教える 説明の ポイント・図・まとめ","ရှင်းပြချက်"],["mondai","問題","📝","#f08c00","説明ごとの 練習問題（5択）","မေးခွန်း"],["shukudai","宿題","📒","#7048e8","家で やる 宿題・先生に 送る","အိမ်စာ"]];
+const BASE="https://winlabjp.com/lesson/";
+let cur=(location.hash.slice(1))||"kotoba";if(!R.some(r=>r[0]===cur))cur="kotoba";
+function send1(u,t){const r=R.find(x=>x[0]===cur);sendText(`【${r[1]}】${t}\n${BASE}${u}/print-${cur}.pdf`)}
+function draw(){const r=R.find(x=>x[0]===cur);document.documentElement.style.setProperty("--c",r[3]);
+ document.getElementById("tabs").innerHTML=R.map(x=>`<a href="#${x[0]}" class="${x[0]===cur?"on":""}" style="--c:${x[3]}"><span>${x[2]}</span>${x[1]}ルーム</a>`).join("");
+ let all=0,ok=0;M.forEach(m=>(U[m[0]]||[]).forEach(u=>{all++;if(u[2])ok++}));
+ document.getElementById("body").innerHTML=`<div class="hd" style="background:${r[3]}"><b>${r[2]} ${r[1]}ルーム</b><small>${r[4]}<br>授業の 前に 生徒に PDF を 送ります（📤 で LINE など）</small><span class="mm" style="color:#fff">${r[5]}</span></div>
+ <div class="prog">できた プリント：${ok} / ${all} 回<div class="bar"><i style="width:${all?ok/all*100:0}%;background:${r[3]}"></i></div></div>`+
+ M.map(m=>{const us=U[m[0]]||[];if(!us.length)return"";return `<div class="mon"><div class="mh">${m[1]}<small>${m[0].slice(0,4)}年 ・ ${m[2]}</small></div>${us.map(u=>`<div class="u" style="--c:${r[3]}"><div class="t">${u[0]}<small>${u[1]}</small><div class="dots">${R.map(x=>`<i style="background:${u[2]?x[3]:"#dee2e6"}" title="${x[1]}">${x[1][0]}</i>`).join("")}</div></div>${u[2]?`<a class="pdf" href="${u[2]}/print-${cur}.pdf">${r[2]} PDF</a><button onclick="send1('${u[2]}','${u[0]}')">📤</button>`:`<span class="wait">⏳ 準備中</span>`}</div>`).join("")}</div>`}).join("");
+ scrollTo(0,0)}
+addEventListener("hashchange",()=>{cur=location.hash.slice(1)||"kotoba";draw()});draw();
+</script></body></html>

@@ -19,6 +19,7 @@ h2{font-size:16px;margin:16px 0 8px}
 </style></head><body><div class="wrap">
 <header><span style="font-size:44px">🎒</span><h1>勉強の部屋<small class="mm">လေ့လာရေး အခန်း</small></h1></header>
 <div class="cd"><span style="font-size:34px">⏳</span><span>2028年1月の 介護福祉士 試験まで<br><b id="cd"></b><span class="mm" style="color:#fff">စာမေးပွဲအထိ</span></span></div>
+<div id="hk"></div>
 <div class="grid">
 <a class="qb" href="../lesson/calendar.html"><span>🗓</span><b>授業カレンダー</b><small>いつ 何を 勉強する？</small></a>
 <a class="qb" href="../lesson/rule.html"><span>📋</span><b>試験の ルール</b><small>合格の 条件・申し込み</small></a>
@@ -31,6 +32,8 @@ h2{font-size:16px;margin:16px 0 8px}
 <br>📤 問題や ゲームの 最後に、名前を 入れて 先生に 結果を 送って ください<span class="mm">ပြီးရင် ဆရာ့ဆီ ရလဒ် ပို့ပါ</span></div>
 </div>
 <script src="../lesson/lessons.js"></script>
+<script src="../lesson/hitokoto.js"></script>
+<script>document.getElementById("hk").innerHTML=hitokotoHTML()</script>
 <script>
 document.getElementById("cd").textContent="あと 約"+Math.ceil((Date.parse("2028-01-23")-Date.now())/864e5)+"日";
 const SMM={"言葉":"စကားလုံး","説明":"ရှင်းလင်းချက်","問題":"မေးခွန်း","宿題":"အိမ်စာ"},SC=["#2f9e8f","#1c7ed6","#f08c00","#7048e8"];

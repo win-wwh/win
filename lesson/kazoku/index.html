@@ -26,6 +26,7 @@ html,body{margin:0;height:100%;background:#1f2a2a;font-family:-apple-system,"Hir
 #endbox.on{display:flex}#endbox button{border:0;border-radius:14px;font-size:17px;font-weight:800;padding:14px 18px;width:min(320px,90%);background:#2f9e8f;color:#fff}#endbox .g{background:#3a4545}
 #note .nsw{display:flex;gap:6px;margin-top:8px}#note .nsw button{border:0;border-radius:10px;background:#f59f00;color:#fff;font-weight:800;padding:6px 10px;font-size:13px}
 body.m0 .nmm,body.m1 .njp{display:none}#note .nmm{margin-top:6px;border-top:1px dashed #e0c36a;padding-top:6px}
+.qlink{display:inline-block;margin-top:4px;background:#fff3bf;color:#e67700;border-radius:8px;padding:3px 10px;font-weight:800;font-size:13px;text-decoration:none}
 </style></head><body><div id="menu"></div><div id="wrap"><div id="prog"><i></i></div><div id="view"><img id="img" alt=""><div class="tap l" onclick="go(-1)"></div><div class="tap r" onclick="go(1)"></div><div id="endbox"></div></div><div id="note"></div>
 <div id="bar"><button class="g" onclick="go(-1)">‹ 前</button><button class="g" onclick="menu()">📚</button><button class="g" id="spk" onclick="speakJP((JP[S[i][0]]||[''])[0])">🔊</button><button class="g" id="nb" onclick="tn()">📝</button><div id="cnt"></div><button onclick="go(1)">次 ›</button></div></div>
 <script src="jp.js"></script>
@@ -82,13 +83,13 @@ let A=0,B=S.length-1,sec=-1;
 function menu(){document.getElementById("endbox").classList.remove("on");const m=document.getElementById("menu");
  m.innerHTML=`<a class="back" href="../">‹ 先生の部屋</a><h1>先生モード 目次</h1><div class="sub">親族・家族・世帯 ／ 説明ごとに 分けて 使えます<br><span class="mm" style="color:#6741d9">ရှင်းပြချက် တစ်ခုချင်း ခွဲ သုံးနိုင်</span></div>`+
  `<button class="sec all" onclick="open_(-1)"><img src="title.jpg" alt=""><div><span class="no">ぜんぶ</span><div class="t">はじめから 全部</div><div class="c">${S.length}まい</div></div></button>`+
- G.map((g,k)=>`<button class="sec" onclick="open_(${k})"><img src="${S[g[2]][0]}.jpg" alt=""><div><span class="no">説明 ${k+1}</span><div class="t">${g[0]}</div><div class="m mm">${g[1]}</div><div class="c">スライド ${g[2]+1}〜${g[3]+1}（${g[3]-g[2]+1}まい）</div></div></button>`).join("");
+ G.map((g,k)=>`<button class="sec" onclick="open_(${k})"><img src="${S[g[2]][0]}.jpg" alt=""><div><span class="no">説明 ${k+1}</span><div class="t">${g[0]}</div><div class="m mm">${g[1]}</div><div class="c">スライド ${g[2]+1}〜${g[3]+1}（${g[3]-g[2]+1}まい）</div>${k<4?`<span class="qlink" onclick="event.stopPropagation();location.href='mondai.html?sec=${k+1}'">📝 問題を する</span>`:""}</div></button>`).join("");
  m.classList.add("on");m.scrollTop=0;history.replaceState(null,"",location.pathname)}
 function open_(k){sec=k;if(k<0){A=0;B=S.length-1}else{A=G[k][2];B=G[k][3]}i=A;document.getElementById("menu").classList.remove("on");
  history.replaceState(null,"",k<0?location.pathname+"?s=all":location.pathname+"?s="+(k+1));show()}
 function endBox(){const e=document.getElementById("endbox");const nx=sec>=0&&sec<G.length-1;
  e.innerHTML=`<div style="font-size:44px">✅</div><div style="font-size:20px;font-weight:900">${sec>=0?"説明 "+(sec+1)+" おわり":"おわり"}</div>`+
- (nx?`<button onclick="open_(${sec+1})">次：説明 ${sec+2}「${G[sec+1][0]}」 ›</button>`:"")+`<button class="g" onclick="i=A;show()">🔁 もう一度</button><button class="g" onclick="menu()">📚 目次へ</button>`;e.classList.add("on")}
+ (sec>=0&&sec<4?`<button style="background:#f59f00" onclick="location.href='mondai.html?sec=${sec+1}'">📝 説明 ${sec+1} の 問題を する</button>`:"")+(sec===4?`<button style="background:#f59f00" onclick="location.href='mondai.html'">📝 練習問題（全部）</button>`:"")+(nx?`<button onclick="open_(${sec+1})">次：説明 ${sec+2}「${G[sec+1][0]}」 ›</button>`:"")+`<button class="g" onclick="i=A;show()">🔁 もう一度</button><button class="g" onclick="menu()">📚 目次へ</button>`;e.classList.add("on")}
 let i=0;
 let noteOn=false;
 S.forEach(s=>{const im=new Image();im.src=s[0]+".jpg"});

@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>介護福祉士 勉強の部屋（生徒用）</title><meta name="description" content="ミャンマーの 介護の 仲間の ための 介護福祉士 国家試験の 勉強ページ。">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#f59f00"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff9db;color:#2b2a1f;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.mm{font-family:"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;color:#6741d9;font-size:13px;line-height:1.7;display:block}
+.wrap{max-width:640px;margin:auto;padding:16px 14px 50px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:12px}header h1{font-size:24px;margin:0;line-height:1.2}
+.cd{background:#f59f00;color:#fff;border-radius:18px;padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;gap:12px}.cd b{font-size:30px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.qb{display:flex;flex-direction:column;gap:2px;background:#fff;border-radius:16px;padding:12px;text-decoration:none;color:inherit;box-shadow:0 3px 0 #f3d97a}.qb span{font-size:28px}.qb b{font-size:15px}.qb small{font-size:11.5px;color:#7a6f45}
+.les{background:#fff;border-radius:18px;overflow:hidden;margin-bottom:14px;box-shadow:0 3px 0 #f3d97a}
+.les .hd{background:#f59f00;color:#fff;padding:12px 14px}.les .hd b{font-size:19px;display:block}.les .hd .mm{color:#fff3bf}.les .hd small{font-size:12px;opacity:.9}
+a.it{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid #f8eec4;text-decoration:none;color:inherit}a.it .ic{font-size:26px;width:34px;text-align:center}a.it b{font-size:15.5px;display:block}a.it small{font-size:12px;color:#7a6f45}a.it .go{margin-left:auto;color:#f59f00;font-size:20px}
+.howto{background:#fff;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.8;box-shadow:0 3px 0 #f3d97a}
+h2{font-size:16px;margin:16px 0 8px}
+</style></head><body><div class="wrap">
+<header><span style="font-size:44px">🎒</span><h1>勉強の部屋<small class="mm">လေ့လာရေး အခန်း</small></h1></header>
+<div class="cd"><span style="font-size:34px">⏳</span><span>2028年1月の 介護福祉士 試験まで<br><b id="cd"></b><span class="mm" style="color:#fff">စာမေးပွဲအထိ</span></span></div>
+<div class="grid">
+<a class="qb" href="../lesson/calendar.html"><span>🗓</span><b>授業カレンダー</b><small>いつ 何を 勉強する？</small></a>
+<a class="qb" href="../lesson/rule.html"><span>📋</span><b>試験の ルール</b><small>合格の 条件・申し込み</small></a>
+<a class="qb" href="../lesson/moshi.html"><span>📝</span><b>ミニ模試</b><small>本番と 同じ 形</small></a>
+<a class="qb" href="../lesson/jirei.html"><span>📖</span><b>事例問題の 読み方</b><small>総合問題の コツ</small></a>
+</div>
+<h2>📚 授業 <span class="mm" style="display:inline">သင်ခန်းစာများ</span></h2>
+<div id="list"></div>
+<div class="howto">📱 <b>ホーム画面に 入れよう</b>：Safari の 共有ボタン（□↑）→「ホーム画面に 追加」<span class="mm">Safari မျှဝေ ခလုတ် → ပင်မမျက်နှာပြင်သို့ ထည့်</span>
+<br>📤 問題や ゲームの 最後に、名前を 入れて 先生に 結果を 送って ください<span class="mm">ပြီးရင် ဆရာ့ဆီ ရလဒ် ပို့ပါ</span></div>
+</div>
+<script src="../lesson/lessons.js"></script>
+<script>
+document.getElementById("cd").textContent="あと 約"+Math.ceil((Date.parse("2028-01-23")-Date.now())/864e5)+"日";
+document.getElementById("list").innerHTML=LESSONS.map(L=>`<div class="les"><div class="hd"><small>${L.ch}</small><b>${L.title}</b><span class="mm">${L.mm}</span></div>${L.items.filter(i=>i.send).map(i=>`<a class="it" href="../lesson/${i.url}"><span class="ic">${i.icon}</span><span><b>${i.t}</b><small>${i.s||""}</small></span><span class="go">›</span></a>`).join("")}</div>`).join("");
+</script></body></html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>事例問題（総合問題）の 読み方</title><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#f3f0ff;color:#241f3a;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.mm{font-family:"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;color:#6741d9;font-size:13.5px;line-height:1.8;display:block}
+.wrap{max-width:640px;margin:auto;padding:14px 14px 50px}a.back{color:#7048e8;font-weight:800;text-decoration:none}
+h1{font-size:23px;margin:6px 0 2px}.sub{color:#6c6488;font-size:13px;line-height:1.7;margin-bottom:12px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px #0000000d;margin-bottom:12px}
+h2{font-size:18px;margin:0 0 8px;color:#5f3dc4}
+.st{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:15px;line-height:1.7}.st .n{flex:none;width:30px;height:30px;border-radius:50%;background:#7048e8;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips span{background:#f3f0ff;border-radius:16px;padding:4px 10px;font-size:13.5px;font-weight:800;color:#5f3dc4}
+.case{font-size:16.5px;line-height:2.1}.case .c{cursor:pointer;border-radius:4px;padding:1px 0}.case .c.on{background:#ffe066}.case .c.miss{background:#ffc9c9}.case .c.key.show{border-bottom:3px solid #f59f00}
+.qq{font-weight:800;margin-top:10px;font-size:16px;line-height:1.8}
+.ch{display:block;width:100%;text-align:left;border:2px solid #e5dbff;background:#fff;border-radius:12px;padding:10px 12px;margin:6px 0;font-size:15px;line-height:1.6;font-family:inherit;color:inherit}
+.ch.ok{border-color:#2f9e44;background:#ebfbee}.ch.ng{border-color:#e03131;background:#fff5f5}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:900;background:#7048e8;color:#fff;margin-top:10px;font-family:inherit}.btn.g{background:#e5dbff;color:#5f3dc4}
+.ex{background:#f8f9fa;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14.5px;line-height:1.8}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;border:0;border-radius:12px;padding:10px 4px;font-weight:800;background:#fff;font-family:inherit;font-size:13.5px}.tabs button.on{background:#7048e8;color:#fff}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+// オリジナルの 練習事例（過去問の コピーでは ありません）
+// 本文は [テキスト, 大切か(1/0)] の 配列
+const C=[
+{t:"練習 ① 認知症",p:[["Cさん（85歳、女性）は、","1"],["アルツハイマー型認知症","1"],["で、グループホームに 入居している。","0"],["最近、","0"],["夕方になると","1"],["「子どもが 待っているから 帰らなきゃ」と","1"],["言って、玄関の 前を 行ったり 来たり するように なった。","0"],["日中は 洗濯物を たたむのが 好きで、","1"],["にこにこして 過ごしている。","0"]],
+ q:"Cさんへの 介護福祉士の 対応として、最も 適切な ものを 1つ 選びなさい。",c:["「子どもは もう 大人ですよ」と 説明する","玄関に かぎを かけて 部屋に もどす","「お子さんの こと、心配ですね」と 話を 聞き、いっしょに 洗濯物を たたむ","夕方は 部屋から 出ないように 言う","何も 言わずに 見て いる"],a:3,
+ e:"夕方の「帰宅願望」には、否定しない・閉じこめない。気持ちに よりそい、Cさんの 好きな こと（洗濯物たたみ）で 落ち着ける ように する。"},
+{t:"練習 ② 片麻痺",p:[["Dさん（78歳、男性）は、","1"],["脳梗塞","1"],["の あと、","0"],["右片麻痺","1"],["が ある。","0"],["言葉は はっきり 話せる。","0"],["Dさんは「","0"],["自分で ごはんを 食べたい","1"],["」と 言っているが、","0"],["左手で スプーンを 使うと こぼして しまう","1"],["ことが 多い。","0"]],
+ q:"Dさんへの 支援として、最も 適切な ものを 1つ 選びなさい。",c:["全部 介護福祉士が 食べさせる","すくいやすい 皿や 太い 柄の スプーンなど 自助具を 使う","食事の 時間を 短く する","右手だけで 食べる 練習を させる","おかずを 全部 混ぜて 出す"],a:2,
+ e:"「自分で 食べたい」という 気持ち（自立）を 大切に。こぼれる 原因に 合わせて 自助具を 使う。全部 介助は 自立を うばう。"},
+{t:"練習 ③ 介護過程",p:[["Eさん（90歳、女性）は、","1"],["特別養護老人ホームに 入所","0"],["している。","0"],["最近、","0"],["食事の 量が 半分に 減り","1"],["、","0"],["体重が 1か月で 2kg 減った","1"],["。","0"],["「入れ歯が 痛い」","1"],["と 話している。","0"],["好きな 食べ物は おかゆと 煮物。","0"]],
+ q:"Eさんの 生活課題を 考える とき、介護福祉士が 最初に 行う ことと して、最も 適切な ものを 1つ 選びなさい。",c:["食事の 量を 無理に 増やす","「入れ歯が 痛い」ことを 看護師などに 伝え、口の 中を 確認して もらう","おかゆを やめて ふつうの ご飯に する","体重の ことは 気に しない","食事を 1日 2回に する"],a:2,
+ e:"食事量が 減った 原因は「入れ歯の 痛み」かも しれない。まず 情報を 集めて 原因を 確認（アセスメント）し、多職種と 連携する。"}];
+const app=document.getElementById("app");let CI=-1;
+function tabs(k){return `<div class="tabs"><button class="${k<0?"on":""}" onclick="home()">💡 コツ</button>${C.map((c,i)=>`<button class="${k===i?"on":""}" onclick="cs(${i})">練習${i+1}</button>`).join("")}</div>`}
+function home(){CI=-1;scrollTo(0,0);app.innerHTML=`<a class="back" href="./">‹ 先生の部屋</a><h1>📖 事例問題の 読み方</h1><div class="sub">総合問題（Cパート 12問）は 長い 文の 事例問題です。読み方の コツを おぼえれば、点に つながります。<span class="mm">ရှည်တဲ့ 事例 မေးခွန်း ဖတ်နည်း</span></div>${tabs(-1)}
+<div class="card"><h2>💡 読み方の 5つの コツ</h2>
+<div class="st"><span class="n">1</span><span><b>先に 問題文（最後の 文）を 読む</b> — 何を 聞かれて いるか 先に 知る<span class="mm">မေးခွန်းကို အရင် ဖတ်</span></span></div>
+<div class="st"><span class="n">2</span><span><b>人の 情報に 線を 引く</b><div class="chips"><span>だれ？</span><span>何歳？</span><span>男・女？</span><span>病気・障害は？</span><span>どこに 住んで いる？</span></div><span class="mm">ဘယ်သူ၊ အသက်၊ ရောဂါ၊ နေရာ ကို မျဉ်းသား</span></span></div>
+<div class="st"><span class="n">3</span><span><b>「こまって いる こと」と「本人の 気持ち」を 見つける</b> — 「〜したい」「〜と 言って いる」は 大切<span class="mm">အခက်အခဲ နဲ့ ကိုယ်တိုင် ဆန္ဒ ကို ရှာ</span></span></div>
+<div class="st"><span class="n">4</span><span><b>「できる こと」を 見つける</b> — 好きな こと・残って いる 力は 答えの ヒント<span class="mm">လုပ်နိုင်တာ = အဖြေ အရိပ်အမြွက်</span></span></div>
+<div class="st"><span class="n">5</span><span><b>選択肢の ✕ を 先に 消す</b><div class="chips"><span>✕ 否定する</span><span>✕ 閉じこめる・しばる</span><span>✕ 全部 介護する</span><span>✕ 無視する</span><span>⭕ 気持ちに よりそう</span><span>⭕ 自立を 助ける</span><span>⭕ 多職種と 連携</span></div><span class="mm">မှားတဲ့ အဖြေကို အရင် ဖယ်</span></span></div>
+<button class="btn" onclick="cs(0)">▶ 練習してみる</button></div>
+<div class="sub">※ 練習の 事例は 新しく 作った ものです（過去問では ありません）。</div>`}
+function cs(i){CI=i;scrollTo(0,0);const c=C[i];
+ app.innerHTML=`<a class="back" href="./">‹ 先生の部屋</a><h1>${c.t}</h1>${tabs(i)}
+ <div class="card"><div style="font-weight:800;color:#5f3dc4">STEP 1　大切な ところを タップして 黄色に しよう</div><div class="sub" style="margin:2px 0 8px">だれ・病気・こまって いる こと・本人の 気持ち・できる こと</div>
+ <div class="case" id="cs">${c.p.map((x,k)=>`<span class="c ${x[1]==="1"?"key":""}" data-k="${k}" onclick="this.classList.toggle('on')">${x[0]}</span>`).join("")}</div>
+ <button class="btn g" onclick="chk()">✅ 答え合わせ（大切な ところ）</button><div id="r1"></div></div>
+ <div class="card"><div style="font-weight:800;color:#5f3dc4">STEP 2　問題に 答えよう</div><div class="qq">${c.q}</div>${c.c.map((x,k)=>`<button class="ch" onclick="ans(${k+1})">${k+1}　${x}</button>`).join("")}<div id="r2"></div></div>`}
+function chk(){const els=[...document.querySelectorAll("#cs .c")];let hit=0,need=0,extra=0;
+ els.forEach(e=>{const key=e.classList.contains("key"),on=e.classList.contains("on");if(key){need++;if(on)hit++;e.classList.add("show")}else if(on){extra++;e.classList.add("miss")}});
+ document.getElementById("r1").innerHTML=`<div class="ex">大切な ところ <b>${hit} / ${need}</b> 見つけました${extra?`（ピンクは なくても 大丈夫な ところ）`:""}。<br>オレンジの 下線が 大切な ところです。</div>`}
+function ans(k){const c=C[CI],bs=document.querySelectorAll(".ch");if(bs[0].disabled)return;bs.forEach((b,j)=>{b.disabled=true;if(j+1===c.a)b.classList.add("ok");else if(j+1===k)b.classList.add("ng")});
+ document.getElementById("r2").innerHTML=`<div class="ex"><b>${k===c.a?"⭕ 正解！":"❌ 正解は "+c.a}</b><br>${c.e}</div>${CI<C.length-1?`<button class="btn" onclick="cs(${CI+1})">次の 練習 ›</button>`:`<button class="btn" onclick="home()">💡 コツに もどる</button>`}`}
+home();
+</script></body></html>

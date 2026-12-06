@@ -14,6 +14,7 @@ window.LESSONS=[
  {send:1,icon:"📖",t:"生徒用 スライド",s:"🔊 読み上げつき・先生メモなし",url:"kazoku/seito.html"},
  {send:1,icon:"🎮",t:"ゲーム（3つ）",s:"親等タッチ・ことばペア・○✕スピード",url:"kazoku/game.html"},
  {send:1,icon:"📚",t:"試験に 出る ことば（48語）",s:"説明1〜4ごと・テスト・結果を 送れる",url:"kazoku/kotoba.html"},
+ {send:1,icon:"🈷",t:"漢字の 読み 練習（42語）",s:"ふりがな なしで 読む・🔊",url:"kazoku/yomi.html"},
  {send:1,icon:"📝",t:"練習問題① 親族・家族（10問）",s:"5択・解説・結果を 送れる",url:"kazoku/mondai.html"},
  {send:1,icon:"📝",t:"練習問題② 世帯の数字（10問）",s:"5択・解説・結果を 送れる",url:"kazoku/mondai.html?p=2"},
  {send:1,icon:"🎥",t:"説明ビデオ（約4分）",s:"",url:"kazoku/video.mp4"},

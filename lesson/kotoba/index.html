@@ -27,6 +27,7 @@ body.hide .w .hd{filter:blur(7px);transition:.2s}body.hide .w.open .hd{filter:no
 .ch.ok{border-color:#2f9e44;background:#ebfbee}.ch.ng{border-color:#e03131;background:#fff5f5}
 .btn{border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:800;background:#5f3dc4;color:#fff;width:100%;margin-top:10px;font-family:inherit}.btn.g{background:#e5dbff;color:#5f3dc4}
 .fb{margin-top:8px;padding:10px 12px;border-radius:12px;line-height:1.7;font-size:15px}
+.w .sp{position:absolute;right:46px;top:10px;border:0;background:#f1f3f9;border-radius:50%;width:34px;height:34px;font-size:16px}.w .jp{padding-right:80px!important}
 </style></head><body><div class="wrap" id="app"></div>
 <script src="data.js"></script>
 <script>
@@ -41,9 +42,10 @@ function home(){document.body.classList.remove("hide");scrollTo(0,0);
  ${ns?`<button class="subj star" onclick="openS(-1)"><span class="ic">⭐</span><span><div class="t">自分の ★ ことば</div><div class="m mm">မှတ်ထားသော စကားလုံး</div></span><span class="n">${ns}語</span></button>`:""}
  ${KS.map((s,i)=>`<button class="subj" onclick="openS(${i})"><span class="ic">${s[2]}</span><span><div class="t">${s[0]}</div><div class="m mm">${s[1]}</div></span><span class="n">${s[3].length}語 ›</span></button>`).join("")}
  <div class="sub" style="margin-top:10px">※ ミャンマー語は かんたんな 訳です。 ★を 押すと 自分の リストに 入ります。</div></div>`}
-function card(w,si){const k=w[0];return `<div class="w" onclick="this.classList.toggle('open')"><button class="sb ${ST[k]?"on":""}" onclick="event.stopPropagation();star('${k}',this)">★</button>
+function card(w,si){const k=w[0];return `<div class="w" onclick="this.classList.toggle('open')"><button class="sb ${ST[k]?"on":""}" onclick="event.stopPropagation();star('${k}',this)">★</button><button class="sp" onclick="event.stopPropagation();say('${w[1]}')">🔊</button>
  ${si!=null?`<div class="tag">${KS[si][2]} ${KS[si][0]}</div>`:""}<div class="jp">${/[一-龯]/.test(w[0])?`<ruby>${w[0]}<rt>${w[1]}</rt></ruby>`:w[0]+(w[0]!==w[1]&&!/[ァ-ヶ]/.test(w[0])?` <small style="font-size:.55em;color:#c2410c">${w[1]}</small>`:"")}</div>
  <div class="hd"><div class="mm">${w[2]}</div><div class="mean">💡 ${w[3]}</div></div></div>`}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.8;const v=speechSynthesis.getVoices().find(v=>/ja/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 function star(k,b){if(ST[k])delete ST[k];else ST[k]=1;saveST();b.classList.toggle("on",!!ST[k])}
 function words(i){return i<0?ALL.filter(x=>ST[x.w[0]]).map(x=>x.w):KS[i][3]}
 let CUR=0;

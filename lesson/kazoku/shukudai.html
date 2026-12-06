@@ -27,11 +27,11 @@ input[type=text].nm{font-size:16px;padding:10px;border-radius:10px;border:2px so
 <script src="send.js"></script>
 <script>
 const Y=[["親等","しんとう"],["姻族","いんぞく"],["配偶者","はいぐうしゃ"],["扶養義務","ふようぎむ"],["定位家族","ていいかぞく"],["創設家族","そうせつかぞく"],["世帯","せたい"],["単独世帯","たんどくせたい"],["平均世帯人員","へいきんせたいじんいん"],["高齢者世帯","こうれいしゃせたい"]];
-const A=[["説明1の 問題","mondai.html?sec=1&back=seito"],["説明2の 問題","mondai.html?sec=2&back=seito"],["説明3の 問題","mondai.html?sec=3&back=seito"],["説明4の 問題","mondai.html?sec=4&back=seito"],["漢字の 読み 練習","yomi.html"],["ゲーム（親等タッチ）","game.html"]];
+const A=[["説明1の 問題","mondai.html?sec=1&back=seito"],["説明2の 問題","mondai.html?sec=2&back=seito"],["説明3の 問題","mondai.html?sec=3&back=seito"],["説明4の 問題","mondai.html?sec=4&back=seito"],["漢字の 読み 練習","yomi.html"],["ゲーム（親等タッチ）","game.html"],["📗 QB（クエスチョン・バンク）の 問題：先生が 言った ページ","#"]];
 const K="shukudai-kazoku";let S={};try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 const $=i=>document.getElementById(i);
 $("yomi").innerHTML=Y.map((w,i)=>`<div class="yr"><b>${w[0]}</b><input id="y${i}" placeholder="ひらがな" autocomplete="off" oninput="chk(${i});save()"><span id="m${i}"></span></div>`).join("")+`<button class="btn g" onclick="Y.forEach((_,i)=>chk(i,1))">✅ 答え合わせ</button>`;
-$("apps").innerHTML=A.map((a,i)=>`<label class="ck"><input type="checkbox" id="a${i}" onchange="save()"> ${a[0]}<a href="${a[1]}" onclick="event.stopPropagation()">開く ›</a></label>`).join("");
+$("apps").innerHTML=A.map((a,i)=>`<label class="ck"><input type="checkbox" id="a${i}" onchange="save()"> ${a[0]}${a[1]!=="#"?`<a href="${a[1]}" onclick="event.stopPropagation()">開く ›</a>`:""}</label>`).join("");
 function norm(s){return s.replace(/\s/g,"").replace(/[ァ-ン]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))}
 function chk(i,show){const v=norm($("y"+i).value),ok=v===Y[i][1];$("y"+i).classList.toggle("good",!!(ok&&v));$("y"+i).classList.toggle("bad",!!(show&&!ok));$("m"+i).textContent=ok?"⭕":(show&&v?"❌":"")}
 function load(){$("c1").checked=!!S.c1;Y.forEach((_,i)=>{$("y"+i).value=(S.y||[])[i]||"";chk(i)});A.forEach((_,i)=>$("a"+i).checked=!!(S.a||[])[i]);$("q4").value=S.q4||"";$("nm").value=S.nm||getName();prog()}

@@ -1,6 +1,6 @@
 // 授業の 一覧（新しい 授業は ここに 追加）
 window.LESSONS=[
-{id:"kazoku",ch:"第1章 人間と社会",title:"親族・家族・世帯",mm:"ဆွေမျိုး・မိသားစု・အိမ်ထောင်စု",date:"2026-11-27",items:[
+{id:"kazoku",ch:"第1章 人間と社会・社会の理解（Aパート）",title:"親族・家族・世帯",mm:"ဆွေမျိုး・မိသားစု・အိမ်ထောင်စု",date:"2026-11-27",items:[
  {icon:"✅",t:"内容 チェック表",s:"台本の 内容が 生徒の 資料の どこに あるか",url:"kazoku/kakunin.html"},
  {icon:"🗓",t:"授業プラン（タイマーつき）",s:"60分・90分・2回 ／ 順番と 時間",url:"kazoku/plan.html"},
  {icon:"👩‍🏫",t:"先生モード（スライド）",s:"説明ごと・先生メモ（日本語・ミャンマー語）・🔊",url:"kazoku/"},
@@ -21,6 +21,7 @@ window.LESSONS=[
  {icon:"🗂",t:"まとめシート（A4）",s:"Claude のデザイン（ログインが 必要）",url:"https://claude.ai/artifact/Sh4dS7JWF2T2Z5tF96drmB"}]}
 ];
 window.TOOLS=[
+ {icon:"📋",t:"国家試験の ルール（第39回）",url:"rule.html"},
  {icon:"📚",t:"国家試験 科目別ことば（332語）",url:"kotoba/"},
  {icon:"📘",t:"実務者研修 まなびノート",url:"../jitsumu/"},
  {icon:"📄",t:"わたしの翻訳ノート",url:"../honyaku/"},

@@ -45,7 +45,7 @@ details.pt{margin-top:6px;background:#f8f9fa;border-radius:10px;padding:6px 10px
 <div class="barl"><span>1月</span><span>7月</span><span>10月</span><span>11月〜1月</span></div>
 <div class="sub" style="margin-top:4px">▼ を 押すと 科目と 問題の 数が 出ます。合格した パートは 次の 2年 受けなくて いい（パート合格）<span class="mm">A・B・C ပိုင်း ၃ ပိုင်း — အောင်တဲ့ ပိုင်း ၂ နှစ် မဖြေရ</span></div>
 <div class="cfg">⚙️ 授業の 曜日 <select id="cdow" onchange="setCfg()"><option value="-1">まだ 決まって いない</option><option value="0">日曜日</option><option value="1">月曜日</option><option value="2">火曜日</option><option value="3">水曜日</option><option value="4">木曜日</option><option value="5">金曜日</option><option value="6">土曜日</option></select>
-<select id="cpace" onchange="setCfg()"><option value="1">毎週</option><option value="2">2週間に 1回</option><option value="4">月に 1回</option></select><label style="display:block;margin-top:6px;font-size:13px"><input type="checkbox" onchange="EDIT=this.checked;render()"> ✏️ 本の ページを 書く（先生用）</label><div style="font-size:11.5px;color:#7a8888;margin-top:2px">曜日を 選ぶと、授業の 日付が 出ます（この スマホに 保存）</div></div>
+<select id="cpace" onchange="setCfg()"><option value="0">週に 2回</option><option value="1">毎週</option><option value="2">2週間に 1回</option><option value="4">月に 1回</option></select><span id="d2w" style="display:none"> ＋ <select id="cdow2" onchange="setCfg()"><option value="-1">2回目の 曜日</option><option value="0">日曜日</option><option value="1">月曜日</option><option value="2">火曜日</option><option value="3">水曜日</option><option value="4">木曜日</option><option value="5">金曜日</option><option value="6">土曜日</option></select></span><label style="display:block;margin-top:6px;font-size:13px"><input type="checkbox" onchange="EDIT=this.checked;render()"> ✏️ 本の ページを 書く（先生用）</label><div style="font-size:11.5px;color:#7a8888;margin-top:2px">曜日を 選ぶと、授業の 日付が 出ます（この スマホに 保存）</div></div>
 <div id="list"></div>
 <div class="sub">※ 試験の 日にちは 第40回の 発表（2027年7月ごろ）で 決まります。授業が ふえたら、ここに リンクが 出ます。</div>
 </div>
@@ -93,12 +93,13 @@ const U={
 "2027-12":[["過去問 ③ 第36回（2024年）","📕 過去7年 ／ 全部・時間を はかって"],["第36回の 復習","苦手な 科目を QB で"],["過去問 ④ 第35回（2023年）","📕 過去7年 ／ 全部・時間を はかって"],["まとめシートで 総復習","0点の 科目群 チェック・受験票の 確認"]],
 "2028-01":[["過去問 ⑤ 第39回（2027年）","2028年版の 本に のる 最新の 試験（なければ 第34回）"],["試験の 準備","受験票・持ち物・会場・当日の 流れ"],["🎉 試験","1月 下旬（日にちは 第40回の 発表で 決まる）"]]};
 const DOW=["日","月","火","水","木","金","土"];
-let CFG={dow:-1,pace:1};try{CFG=Object.assign(CFG,JSON.parse(localStorage.getItem("cal-cfg")||"{}"))}catch(e){}
-function datesIn(ym){if(CFG.dow<0)return null;const[y,m]=ym.split("-").map(Number);const out=[];let d=new Date(Date.UTC(2027,0,1));while(d.getUTCDay()!==CFG.dow)d.setUTCDate(d.getUTCDate()+1);let k=0;
- while(d<Date.UTC(2028,1,1)){if(d.getUTCFullYear()===y&&d.getUTCMonth()+1===m&&(CFG.pace===4?out.length===0:k%CFG.pace===0))out.push(new Date(d));d.setUTCDate(d.getUTCDate()+7);k++}return out}
+let CFG={dow:-1,dow2:-1,pace:1};try{CFG=Object.assign(CFG,JSON.parse(localStorage.getItem("cal-cfg")||"{}"))}catch(e){}
+function datesIn(ym){if(CFG.dow<0)return null;if(CFG.pace===0){const a=dIn(ym,CFG.dow,1);if(CFG.dow2>=0&&CFG.dow2!==CFG.dow)a.push(...dIn(ym,CFG.dow2,1));return a.sort((p,q)=>p-q)}return dIn(ym,CFG.dow,CFG.pace)}
+function dIn(ym,dow,pace){const[y,m]=ym.split("-").map(Number);const out=[];let d=new Date(Date.UTC(2027,0,1));while(d.getUTCDay()!==dow)d.setUTCDate(d.getUTCDate()+1);let k=0;
+ while(d<Date.UTC(2028,1,1)){if(d.getUTCFullYear()===y&&d.getUTCMonth()+1===m&&(pace===4?out.length===0:k%pace===0))out.push(new Date(d));d.setUTCDate(d.getUTCDate()+7);k++}return out}
 function slots(ym){const u=U[ym]||[],ds=datesIn(ym);if(!ds)return u.map((x,i)=>({lab:"第"+(i+1)+"回",items:[x]}));
  if(!ds.length)return[];const n=ds.length,res=ds.map(d=>({lab:`${d.getUTCMonth()+1}/${d.getUTCDate()}（${DOW[d.getUTCDay()]}）`,items:[]}));
- u.forEach((x,i)=>res[Math.min(n-1,Math.floor(i*n/u.length))].items.push(x));res.forEach(r=>{if(!r.items.length)r.items.push(["復習・問題","前の 授業の 復習と 問題"])});return res}
+ u.forEach((x,i)=>res[Math.min(n-1,Math.floor(i*n/u.length))].items.push(x));let prev=null;res.forEach(r=>{if(!r.items.length)r.items.push(["復習・問題",(prev?"「"+prev[0]+"」の ":"前の 授業の ")+"復習と 問題（言葉テスト・📝 問題・宿題の 答え合わせ）","","",prev?prev[2]:""]);else prev=r.items[r.items.length-1]});return res}
 let EDIT=false;
 function bkHTML(x){const B=[["📘 国試ナビ","n"],["📗 QB","q"],["📕 過去7年","k"]].filter(b=>b[1]!=="k"||/過去7年|過去問/.test(x[0]+x[1]));
  if(EDIT)return '<div class="bk">'+B.map(b=>'<span>'+b[0]+' p.<input value="'+BK(x,b[1])+'" data-t="'+x[0]+'" data-k="'+b[1]+'" onchange="setBK(this.dataset.t,this.dataset.k,this.value)" placeholder="―"></span>').join("")+'</div>';
@@ -106,12 +107,12 @@ function bkHTML(x){const B=[["📘 国試ナビ","n"],["📗 QB","q"],["📕 過
 let BKS={};try{BKS=JSON.parse(localStorage.getItem("cal-books")||"{}")}catch(e){}
 function BK(x,k){const v=(BKS[x[0]]||{})[k];return v!=null?v:(k==="n"&&x[3]?x[3]:"")}
 function setBK(t,k,v){(BKS[t]=BKS[t]||{})[k]=v.trim();try{localStorage.setItem("cal-books",JSON.stringify(BKS))}catch(e){}}
-function setCfg(){CFG.dow=+document.getElementById("cdow").value;CFG.pace=+document.getElementById("cpace").value;try{localStorage.setItem("cal-cfg",JSON.stringify(CFG))}catch(e){}render()}
+function setCfg(){CFG.dow=+document.getElementById("cdow").value;CFG.pace=+document.getElementById("cpace").value;CFG.dow2=+document.getElementById("cdow2").value;try{localStorage.setItem("cal-cfg",JSON.stringify(CFG))}catch(e){}render()}
 const now=new Date(Date.now()+9*36e5).toISOString().slice(0,7);
-function render(){document.getElementById("cdow").value=CFG.dow;document.getElementById("cpace").value=CFG.pace;
+function render(){document.getElementById("cdow").value=CFG.dow;document.getElementById("cpace").value=CFG.pace;document.getElementById("cdow2").value=CFG.dow2;document.getElementById("d2w").style.display=CFG.pace===0?"inline":"none";
 document.getElementById("list").innerHTML=(now<M[0][0]?`<div class="m now"><div class="d">今</div><div class="c"><div class="t">準備の 月</div><div class="n">1月から 授業が はじまります。</div></div></div>`:"")+M.map(m=>{const sl=slots(m[0]);const k=Object.keys(POINTS).filter(x=>m[2].includes(x.replace("（事例）","")));
 return `<div class="m ${({A:"pa",B:"pb",C:"pcc",G:"pg"})[(m[3].find(t=>t[0]!=="X")||[""])[0]]||""} ${m[0]===now?"now":m[0]<now?"done":""}"><div class="d">${m[1]}<small>${m[0].slice(0,4)}年</small>${m[0]===now?'<small style="color:#f08c00">◀ 今月</small>':""}</div><div class="c"><div class="t">${m[2]}</div>${k.length?`<span class="mm">${k.map(x=>SMM[x]||"").join("・")}</span>`:""}<div>${m[3].map(t=>`<span class="tag ${t[0]}">${t[0]==="A"||t[0]==="B"||t[0]==="C"?t[0]+"パート：":""}${t[1]}${/^[0-9＋+ ]+$/.test(t[1])?"問":""}</span>`).join("")}</div>
-<div class="cls">${sl.map(r=>`<div class="cl"><div class="cd2">${r.lab}</div><div class="cb">${r.items.map(x=>`<div class="ct">${x[0]}</div><div class="cn">${x[1]}</div>${bkHTML(x)}${x[2]?`<div class="cq"><a href="${x[2]}/">📖 授業</a><a href="${x[2]}/mondai.html?menu">📝 問題</a><a href="${x[2]}/print-kotoba.pdf">① 言葉</a><a href="${x[2]}/print-setsumei.pdf">② 説明</a><a href="${x[2]}/print-mondai.pdf">③ 問題</a><a href="${x[2]}/print-shukudai.pdf">④ 宿題</a></div>`:`<div class="cw">⏳ 準備中</div>`}`).join("")}</div></div>`).join("")}</div>
+<div class="cls">${sl.map(r=>`<div class="cl"><div class="cd2">${r.lab}</div><div class="cb">${r.items.map(x=>`<div class="ct">${x[0]}</div><div class="cn">${x[1]}</div>${x[0]==="復習・問題"?(x[4]?`<div class="cq"><a href="${x[4]}/mondai.html?menu">📝 問題</a><a href="${x[4]}/kotoba.html">📚 言葉</a></div>`:""):bkHTML(x)+(x[2]?`<div class="cq"><a href="${x[2]}/">📖 授業</a><a href="${x[2]}/mondai.html?menu">📝 問題</a><a href="${x[2]}/print-kotoba.pdf">① 言葉</a><a href="${x[2]}/print-setsumei.pdf">② 説明</a><a href="${x[2]}/print-mondai.pdf">③ 問題</a><a href="${x[2]}/print-shukudai.pdf">④ 宿題</a></div>`:`<div class="cw">⏳ 準備中</div>`)}`).join("")}</div></div>`).join("")}</div>
 ${k.length?`<details class="pt"><summary>📌 試験に 出る 大事な ポイント</summary>${k.map(x=>`<div class="ptt">${x}</div><span class="mm">${POINTS[x].mm}</span><ul>${POINTS[x].p.map(t=>`<li>${t}</li>`).join("")}</ul>`).join("")}</details>`:""}</div></div>`}).join("")}
 render();
 const d=Math.ceil((Date.parse("2028-01-23")-Date.now())/864e5);

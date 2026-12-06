@@ -35,6 +35,8 @@ const U={
 "2028-01":[["過去問 ⑤ 第39回（2027年）","2028年版の 本に のる 最新の 試験（なければ 第34回）"],["試験の 準備","受験票・持ち物・会場・当日の 流れ"],["🎉 試験","1月 下旬（日にちは 第40回の 発表で 決まる）"]]};
 
 // 授業の 日（2027年1月から：月曜日と 水曜日・夜 8:30〜10:00）
+// パートが 終わる 月に パート試験
+const PTEST={"2027-06":"A","2027-09":"B","2027-10":"C"};
 const SCHED={dow:1,dow2:3,pace:0,min:90,time:"20:30〜22:00"};
 const DOW=["日","月","火","水","木","金","土"];
 function sDates(ym,C){if(C.dow<0)return null;if(C.pace===0){const a=dIn(ym,C.dow,1);if(C.dow2>=0&&C.dow2!==C.dow)a.push(...dIn(ym,C.dow2,1));return a.sort((p,q)=>p-q)}return dIn(ym,C.dow,C.pace)}
@@ -42,4 +44,4 @@ function dIn(ym,dow,pace){const[y,m]=ym.split("-").map(Number);const out=[];let 
  while(d<Date.UTC(2028,1,1)){if(d.getUTCFullYear()===y&&d.getUTCMonth()+1===m&&(pace===4?out.length===0:k%pace===0))out.push(new Date(d));d.setUTCDate(d.getUTCDate()+7);k++}return out}
 function sSlots(ym,C){const u=U[ym]||[],ds=sDates(ym,C);if(!ds)return u.map((x,i)=>({lab:"第"+(i+1)+"回",items:[x]}));
  if(!ds.length)return[];const n=ds.length,res=ds.map(d=>({lab:`${d.getUTCMonth()+1}/${d.getUTCDate()}（${DOW[d.getUTCDay()]}）`,items:[],date:d}));
- const main=C.pace===0?res.filter(r=>r.date.getUTCDay()===C.dow):res;const mn=main.length||n,tgt=main.length?main:res;u.forEach((x,i)=>tgt[Math.min(mn-1,Math.floor(i*mn/u.length))].items.push(x));let prev=null;res.forEach(r=>{if(!r.items.length)r.items.push(["復習・問題",(prev?"「"+prev[0]+"」の ":"前の 授業の ")+"復習と 問題（言葉テスト・📝 問題・宿題の 答え合わせ）","","",prev?prev[2]:""]);else prev=r.items[r.items.length-1]});return res}
+ const main=C.pace===0?res.filter(r=>r.date.getUTCDay()===C.dow):res;const mn=main.length||n,tgt=main.length?main:res;u.forEach((x,i)=>tgt[Math.min(mn-1,Math.floor(i*mn/u.length))].items.push(x));let prev=null;res.forEach(r=>{if(!r.items.length)r.items.push(["復習・問題",(prev?"「"+prev[0]+"」の ":"前の 授業の ")+"復習と 問題（言葉テスト・📝 問題・宿題の 答え合わせ）","","",prev?prev[2]:""]);else prev=r.items[r.items.length-1]});const pt=PTEST[ym];if(pt){const it=["🎯 "+pt+"パート 試験",pt+"パートの 模擬試験（時間を はかって）→ 点数で 苦手な 科目を 確認","","","","test"];const rv=C.pace===0?res.filter(r=>r.items[0][0]==="復習・問題"):[];if(rv.length)rv[rv.length-1].items=[it];else if(res.length)res[res.length-1].items.push(it)}return res}

@@ -28,6 +28,7 @@ details.pt{margin-top:6px;background:#f8f9fa;border-radius:10px;padding:6px 10px
 .cfg{background:#fff;border-radius:14px;padding:10px 12px;margin:10px 0;font-size:14px;font-weight:800;box-shadow:0 2px 8px #0000000d}.cfg select{font-size:15px;padding:6px;border-radius:8px;border:2px solid #dde5e3;margin:4px 4px 0 0;font-family:inherit}
 .cls{margin-top:6px}.cl{display:flex;gap:8px;border-top:1px dashed #e9ecef;padding:7px 0}.cd2{flex:none;width:76px;font-weight:900;font-size:13px;color:#495057}.cb{flex:1}.ct{font-weight:800;font-size:14.5px}.cn{font-size:12.5px;color:#5c6b6b;line-height:1.5}.cq{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.cq a{background:#e6fcf5;color:#087f5b;border-radius:7px;padding:2px 7px;font-size:12px;font-weight:800;text-decoration:none}.cw{font-size:11.5px;color:#adb5bd;margin-top:2px}
 .bk{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:12px;font-weight:800;color:#5c6b6b}.bk input{width:64px;font-size:13px;padding:2px 4px;border:1.5px solid #dde5e3;border-radius:6px;font-family:inherit}
+.books{background:#fff;border-radius:14px;padding:10px 12px;margin:10px 0;box-shadow:0 2px 8px #0000000d;font-size:14px}.bkr{display:flex;gap:10px;align-items:flex-start;margin-top:8px;line-height:1.5}.bkr .bi{flex:none;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}.bkr small{color:#5c6b6b;font-size:12px}
 </style></head><body><div class="wrap">
 <a class="back" href="./">‹ 先生の部屋</a><h1>🗓 1年間の 授業計画</h1>
 <div class="sub">2027年1月から 2028年1月の 試験（第40回）までの 1年間の 授業の 予定（例）。問題の 数が 多い 科目に 時間を 多く しています。<span class="mm">၂၀၂၈ ဇန်နဝါရီ စာမေးပွဲအထိ သင်ခန်းစာ အစီအစဉ် (ဥပမာ)</span></div>
@@ -36,6 +37,11 @@ details.pt{margin-top:6px;background:#f8f9fa;border-radius:10px;padding:6px 10px
 <div class="bar"><i class="bA" style="flex:6">A</i><i class="bB" style="flex:3">B</i><i class="bC" style="flex:1">C</i><i class="bG" style="flex:3">全部</i></div>
 <div class="barl"><span>1月</span><span>7月</span><span>10月</span><span>11月〜1月</span></div>
 <div class="sub" style="margin-top:4px">▼ を 押すと 科目と 問題の 数が 出ます。合格した パートは 次の 2年 受けなくて いい（パート合格）<span class="mm">A・B・C ပိုင်း ၃ ပိုင်း — အောင်တဲ့ ပိုင်း ၂ နှစ် မဖြေရ</span></div>
+<div class="books"><b>📚 使う 本（3冊）</b>
+<div class="bkr"><span class="bi" style="background:#1c7ed6">📘</span><span><b>国試ナビ</b>（中央法規）＝<b>説明</b>・授業で 教える<br><small>図・イラスト・全部の 漢字に ふりがな → 1月〜10月の 授業</small></span></div>
+<div class="bkr"><span class="bi" style="background:#2f9e44">📗</span><span><b>QB クエスチョン・バンク</b>（メディックメディア）＝<b>科目ごとの 過去問</b><br><small>授業の あとの 問題・宿題 → 1月〜10月</small></span></div>
+<div class="bkr"><span class="bi" style="background:#e03131">📕</span><span><b>過去7年 本試験問題集</b>（新星出版社）＝<b>本番と 同じ 1回分</b><br><small>時間を はかって 125問 → 11月〜1月</small></span></div>
+<div style="font-size:11.5px;color:#7a8888;margin-top:4px">※ 本の 問題は アプリに 写しません。生徒は 自分の 本で 解きます。2028年1月の 試験には、2028年版が 出たら 新しい 数字・制度を 確認。</div></div>
 <div class="cfg">⚙️ 授業の 曜日 <select id="cdow" onchange="setCfg()"><option value="-1">まだ 決まって いない</option><option value="0">日曜日</option><option value="1">月曜日</option><option value="2">火曜日</option><option value="3">水曜日</option><option value="4">木曜日</option><option value="5">金曜日</option><option value="6">土曜日</option></select>
 <select id="cpace" onchange="setCfg()"><option value="1">毎週</option><option value="2">2週間に 1回</option><option value="4">月に 1回</option></select><div style="font-size:11.5px;color:#7a8888;margin-top:4px">曜日を 選ぶと、授業の 日付が 出ます。📘国試ナビ・📗QB の ページも 書けます（この スマホに 保存）</div></div>
 <div id="list"></div>
@@ -54,8 +60,8 @@ const M=[
 ["2027-08","8月","発達と老化の理解・認知症の理解",[["B","8＋10"],["X","申し込み！（8月〜9月）"]],"老化・高齢者の 病気・認知症の 種類と 対応",[]],
 ["2027-09","9月","障害の理解・医療的ケア",[["B","10＋5"],["X","申し込み しめきり"]],"障害の 種類・ICF・喀痰吸引・経管栄養",[]],
 ["2027-10","10月","介護過程・総合問題",[["C","8＋12"]],"アセスメント・計画・実施・評価・事例問題の 読み方",[]],
-["2027-11","11月","過去問・模擬試験 ①",[["G","A・B・C 全部"]],"時間を はかって 125問・0点の 科目群を なくす",[["ミニ模試","moshi.html"]]],
-["2027-12","12月","模擬試験 ②・まとめ",[["G","A・B・C 全部"],["X","受験票が とどく"]],"苦手な 科目・まとめシートで 復習",[]],
+["2027-11","11月","過去問（本試験）①",[["G","A・B・C 全部"]],"時間を はかって 125問・0点の 科目群を なくす",[["ミニ模試","moshi.html"]]],
+["2027-12","12月","過去問（本試験）②・まとめ",[["G","A・B・C 全部"],["X","受験票が とどく"]],"苦手な 科目・まとめシートで 復習",[]],
 ["2028-01","1月","最後の 練習 → 試験！",[["X","試験（1月 下旬）"]],"体調を ととのえて、受験票と 持ち物を 確認",[]]];
 
 const SMM={"人間の尊厳と自立": "လူ့ဂုဏ်သိက္ခာနှင့် ကိုယ်ပိုင်ရပ်တည်မှု", "介護の基本": "စောင့်ရှောက်မှု အခြေခံ", "社会の理解": "လူ့အဖွဲ့အစည်းကို နားလည်ခြင်း", "人間関係とコミュニケーション": "လူ့ဆက်ဆံရေးနှင့် ဆက်သွယ်ပြောဆိုမှု", "コミュニケーション技術": "ဆက်သွယ်ပြောဆိုမှု နည်းပညာ", "生活支援技術": "နေ့စဉ်ဘဝ ပံ့ပိုးမှု နည်းပညာ", "こころとからだのしくみ": "စိတ်နှင့် ခန္ဓာကိုယ် ဖွဲ့စည်းပုံ", "発達と老化の理解": "ဖွံ့ဖြိုးမှုနှင့် အိုမင်းခြင်းကို နားလည်ခြင်း", "認知症の理解": "မှတ်ဉာဏ်ချို့ယွင်းရောဂါ နားလည်ခြင်း", "障害の理解": "မသန်စွမ်းမှုကို နားလည်ခြင်း", "医療的ケア": "ဆေးဘက်ဆိုင်ရာ စောင့်ရှောက်မှု", "介護過程": "စောင့်ရှောက်မှု လုပ်ငန်းစဉ်", "総合問題（事例）": "ပေါင်းစပ် မေးခွန်း (ဖြစ်ရပ်)"};
@@ -81,9 +87,9 @@ const U={
 "2027-08":[["発達と 老化","エリクソン・ピアジェ・老化の 特徴・結晶性知能"],["高齢者に 多い 病気","骨粗鬆症・白内障・糖尿病・脱水・フレイル"],["認知症の 種類","アルツハイマー型・血管性・レビー小体型・前頭側頭型"],["認知症の ケア","中核症状と BPSD・パーソン・センタード・ケア・家族支援"]],
 "2027-09":[["障害の 考え方","ICF・障害の 種類・障害者差別解消法"],["障害の 受容と 支援","障害受容の 過程・片麻痺・ALS・家族支援"],["医療的ケア ① 喀痰吸引","吸引の 範囲・時間・清潔"],["医療的ケア ② 経管栄養・救急","胃ろう・半座位・急変時の 報告"]],
 "2027-10":[["介護過程 ① アセスメント","情報収集・主観的／客観的情報・生活課題"],["介護過程 ② 計画・実施・評価","目標（主語は 利用者）・評価・チーム"],["総合問題 ① 事例の 読み方","問題文を 先に 読む・大切な 情報に 線"],["総合問題 ② 事例の 練習","認知症・障害・高齢者の 事例"]],
-"2027-11":[["過去問 Aパート","時間を はかって 練習"],["過去問 Bパート","まちがえた 問題を 確認"],["過去問 Cパート","事例問題の 練習"],["ミニ模試・苦手 チェック","0点の 科目群を なくす"]],
-"2027-12":[["模擬試験","125問・本番と 同じ 時間"],["苦手な 科目の 復習","模擬試験の 結果から"],["まとめシートで 総復習","全部の 授業の まとめ"],["0点の 科目群 チェック","11の 科目群 全部で 得点"]],
-"2028-01":[["最後の 練習","時間配分・見直し"],["試験の 準備","受験票・持ち物・会場・当日の 流れ"],["🎉 試験","1月 下旬（日にちは 第40回の 発表で 決まる）"]]};
+"2027-11":[["過去問 ① 第38回（2026年）","📕 過去7年 ／ A・B・C 全部・時間を はかって"],["第38回の 復習","まちがえた 科目を 📗QB と 📘国試ナビで 確認"],["過去問 ② 第37回（2025年）","📕 過去7年 ／ 全部・時間を はかって"],["第37回の 復習・ミニ模試","0点の 科目群が ないか チェック"]],
+"2027-12":[["過去問 ③ 第36回（2024年）","📕 過去7年 ／ 全部・時間を はかって"],["第36回の 復習","苦手な 科目を QB で"],["過去問 ④ 第35回（2023年）","📕 過去7年 ／ 全部・時間を はかって"],["まとめシートで 総復習","0点の 科目群 チェック・受験票の 確認"]],
+"2028-01":[["過去問 ⑤ 第39回（2027年）","2028年版の 本に のる 最新の 試験（なければ 第34回）"],["試験の 準備","受験票・持ち物・会場・当日の 流れ"],["🎉 試験","1月 下旬（日にちは 第40回の 発表で 決まる）"]]};
 const DOW=["日","月","火","水","木","金","土"];
 let CFG={dow:-1,pace:1};try{CFG=Object.assign(CFG,JSON.parse(localStorage.getItem("cal-cfg")||"{}"))}catch(e){}
 function datesIn(ym){if(CFG.dow<0)return null;const[y,m]=ym.split("-").map(Number);const out=[];let d=new Date(Date.UTC(2027,0,1));while(d.getUTCDay()!==CFG.dow)d.setUTCDate(d.getUTCDate()+1);let k=0;
@@ -99,7 +105,7 @@ const now=new Date(Date.now()+9*36e5).toISOString().slice(0,7);
 function render(){document.getElementById("cdow").value=CFG.dow;document.getElementById("cpace").value=CFG.pace;
 document.getElementById("list").innerHTML=(now<M[0][0]?`<div class="m now"><div class="d">今</div><div class="c"><div class="t">準備の 月</div><div class="n">1月から 授業が はじまります。</div></div></div>`:"")+M.map(m=>{const sl=slots(m[0]);const k=Object.keys(POINTS).filter(x=>m[2].includes(x.replace("（事例）","")));
 return `<div class="m ${({A:"pa",B:"pb",C:"pcc",G:"pg"})[(m[3].find(t=>t[0]!=="X")||[""])[0]]||""} ${m[0]===now?"now":m[0]<now?"done":""}"><div class="d">${m[1]}<small>${m[0].slice(0,4)}年</small>${m[0]===now?'<small style="color:#f08c00">◀ 今月</small>':""}</div><div class="c"><div class="t">${m[2]}</div>${k.length?`<span class="mm">${k.map(x=>SMM[x]||"").join("・")}</span>`:""}<div>${m[3].map(t=>`<span class="tag ${t[0]}">${t[0]==="A"||t[0]==="B"||t[0]==="C"?t[0]+"パート：":""}${t[1]}${/^[0-9＋+ ]+$/.test(t[1])?"問":""}</span>`).join("")}</div>
-<div class="cls">${sl.map(r=>`<div class="cl"><div class="cd2">${r.lab}</div><div class="cb">${r.items.map(x=>`<div class="ct">${x[0]}</div><div class="cn">${x[1]}</div><div class="bk"><span>📘 国試ナビ p.<input value="${BK(x,"n")}" onchange="setBK('${x[0]}','n',this.value)" placeholder="―"></span><span>📗 QB p.<input value="${BK(x,"q")}" onchange="setBK('${x[0]}','q',this.value)" placeholder="―"></span></div>${x[2]?`<div class="cq"><a href="${x[2]}/">📖 授業</a><a href="${x[2]}/mondai.html?menu">📝 問題</a><a href="${x[2]}/print-kotoba.pdf">① 言葉</a><a href="${x[2]}/print-setsumei.pdf">② 説明</a><a href="${x[2]}/print-mondai.pdf">③ 問題</a><a href="${x[2]}/print-shukudai.pdf">④ 宿題</a></div>`:`<div class="cw">⏳ 準備中</div>`}`).join("")}</div></div>`).join("")}</div>
+<div class="cls">${sl.map(r=>`<div class="cl"><div class="cd2">${r.lab}</div><div class="cb">${r.items.map(x=>`<div class="ct">${x[0]}</div><div class="cn">${x[1]}</div><div class="bk"><span>📘 国試ナビ p.<input value="${BK(x,"n")}" onchange="setBK('${x[0]}','n',this.value)" placeholder="―"></span><span>📗 QB p.<input value="${BK(x,"q")}" onchange="setBK('${x[0]}','q',this.value)" placeholder="―"></span>${/過去7年|過去問/.test(x[0]+x[1])?`<span>📕 過去7年 p.<input value="${BK(x,"k")}" onchange="setBK(\'${x[0]}\',\'k\',this.value)" placeholder="―"></span>`:""}</div>${x[2]?`<div class="cq"><a href="${x[2]}/">📖 授業</a><a href="${x[2]}/mondai.html?menu">📝 問題</a><a href="${x[2]}/print-kotoba.pdf">① 言葉</a><a href="${x[2]}/print-setsumei.pdf">② 説明</a><a href="${x[2]}/print-mondai.pdf">③ 問題</a><a href="${x[2]}/print-shukudai.pdf">④ 宿題</a></div>`:`<div class="cw">⏳ 準備中</div>`}`).join("")}</div></div>`).join("")}</div>
 ${k.length?`<details class="pt"><summary>📌 試験に 出る 大事な ポイント</summary>${k.map(x=>`<div class="ptt">${x}</div><span class="mm">${POINTS[x].mm}</span><ul>${POINTS[x].p.map(t=>`<li>${t}</li>`).join("")}</ul>`).join("")}</details>`:""}</div></div>`}).join("")}
 render();
 const d=Math.ceil((Date.parse("2028-01-23")-Date.now())/864e5);

@@ -15,6 +15,7 @@ h1{font-size:22px;margin:6px 0 2px}.sub{color:#5c6b6b;font-size:13px;line-height
 .u a.pdf{background:var(--c);color:#fff}.u button{background:#fff;border:2px solid var(--c);color:var(--c)}
 .wait{font-size:12px;color:#adb5bd;font-weight:800;white-space:nowrap}
 .dots{display:flex;gap:3px;margin-top:3px}.dots i{width:16px;height:16px;border-radius:4px;font-style:normal;font-size:10px;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900}
+.sch{background:#fff;border-radius:12px;padding:8px 12px;font-size:13.5px;font-weight:700;margin-bottom:8px}.u .dt{flex:none;width:74px;line-height:1.3}.u .dt b{font-size:13.5px;display:block}.u .dt small{font-size:10.5px;color:#7a8888}.u.past{opacity:.5}
 </style></head><body><div class="wrap">
 <a class="back" href="./">‹ 先生の部屋</a>
 <h1>🖨 授業の 前に 配る プリント</h1>
@@ -32,9 +33,11 @@ function send1(u,t){const r=R.find(x=>x[0]===cur);sendText(`【${r[1]}】${t}\n$
 function draw(){const r=R.find(x=>x[0]===cur);document.documentElement.style.setProperty("--c",r[3]);
  document.getElementById("tabs").innerHTML=R.map(x=>`<a href="#${x[0]}" class="${x[0]===cur?"on":""}" style="--c:${x[3]}"><span>${x[2]}</span>${x[1]}</a>`).join("");
  let all=0,ok=0;M.forEach(m=>(U[m[0]]||[]).forEach(u=>{all++;if(u[2])ok++}));
+ const t0=new Date(),T=Date.UTC(t0.getFullYear(),t0.getMonth(),t0.getDate());
  document.getElementById("body").innerHTML=`<div class="hd" style="background:${r[3]}"><b>${r[2]} ${r[1]}ルーム</b><small>${r[4]}<br>${cur==="matome"?"授業の あとに":"授業の 前に"} 生徒に PDF を 送ります（📤 で LINE など）</small><span class="mm" style="color:#fff">${r[5]}</span></div>
+ <div class="sch">🌙 授業：毎週 <b>月曜日・水曜日</b> 夜 ${SCHED.time}（オンライン）</div>
  <div class="prog">できた プリント：${ok} / ${all} 回<div class="bar"><i style="width:${all?ok/all*100:0}%;background:${r[3]}"></i></div></div>`+
- M.map(m=>{const us=U[m[0]]||[];if(!us.length)return"";return `<div class="mon"><div class="mh">${m[1]}<small>${m[0].slice(0,4)}年 ・ ${m[2]}</small></div>${us.map(u=>`<div class="u" style="--c:${r[3]}"><div class="t">${u[0]}<small>${u[1]}</small><div class="dots">${R.map(x=>`<i style="background:${u[2]?x[3]:"#dee2e6"}" title="${x[1]}">${x[1][0]}</i>`).join("")}</div></div>${u[2]?`<a class="pdf" href="${u[2]}/print-${cur}.pdf">${r[2]} PDF</a><button onclick="send1('${u[2]}','${u[0]}')">📤</button>`:`<span class="wait">⏳ 準備中</span>`}</div>`).join("")}</div>`}).join("");
+ M.map(m=>{const sl=sSlots(m[0],SCHED);if(!sl.length)return"";return `<div class="mon"><div class="mh">${m[1]}<small>${m[0].slice(0,4)}年 ・ ${m[2]}</small></div>${sl.map(s=>s.items.map(u=>{const rv=u[0]==="復習・問題",past=s.date&&s.date.getTime()<T;return `<div class="u ${past?"past":""}" style="--c:${r[3]}"><div class="dt"><b>${s.lab}</b><small>${SCHED.time}</small></div><div class="t">${rv?"🔁 復習の 日":u[0]}<small>${rv?"前の 授業の プリントを 使う":u[1]}</small>${rv?"":`<div class="dots">${R.map(x=>`<i style="background:${u[2]?x[3]:"#dee2e6"}" title="${x[1]}">${x[1][0]}</i>`).join("")}</div>`}</div>${rv?"":u[2]?`<a class="pdf" href="${u[2]}/print-${cur}.pdf">${r[2]} PDF</a><button onclick="send1('${u[2]}','${s.lab} ${u[0]}')">📤</button>`:`<span class="wait">⏳ 準備中</span>`}</div>`}).join("")).join("")}</div>`}).join("");
  scrollTo(0,0)}
 addEventListener("hashchange",()=>{cur=location.hash.slice(1)||"kotoba";draw()});draw();
 </script></body></html>

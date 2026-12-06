@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ミニ模試：介護福祉士 国家試験（本番と 同じ 形）</title><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#f4f6fb;color:#1f2544;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.mm{font-family:"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;color:#6741d9;font-size:13.5px;line-height:1.8;display:block}
+.wrap{max-width:640px;margin:auto;padding:14px 14px 60px}a.back{color:#2f9e8f;font-weight:800;text-decoration:none}
+h1{font-size:23px;margin:6px 0 2px}.sub{color:#68708a;font-size:13px;line-height:1.7;margin-bottom:12px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px #0000000f;margin-bottom:12px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:900;background:#1c7ed6;color:#fff;margin-top:10px;font-family:inherit;text-align:center;text-decoration:none}.btn.g{background:#e7f5ff;color:#1c7ed6}
+.top{position:sticky;top:0;background:#1f2544;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-weight:800;z-index:5}
+.top .tm{font-size:22px;font-variant-numeric:tabular-nums}.top .tm.low{color:#ffa8a8}
+.pt{display:inline-block;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:900;color:#fff}.A{background:#1c7ed6}.B{background:#f08c00}.C{background:#7048e8}
+.q{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 2px 8px #0000000d}
+.q .h{font-size:12px;color:#68708a;font-weight:800}.q .s{font-size:16px;font-weight:700;line-height:1.8;margin:6px 0}
+.q label{display:flex;gap:8px;align-items:flex-start;border:2px solid #e3e6ef;border-radius:12px;padding:9px 10px;margin:6px 0;font-size:15px;line-height:1.6}
+.q input{margin-top:5px;transform:scale(1.3)}.q label.on{border-color:#1c7ed6;background:#e7f5ff}
+.q label.ok{border-color:#2f9e44;background:#ebfbee}.q label.ng{border-color:#e03131;background:#fff5f5}
+.ex{font-size:14px;background:#f8f9fa;border-radius:10px;padding:8px 10px;margin-top:6px;line-height:1.7}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #edf0f7;padding:7px 4px;text-align:center}td:first-child{text-align:left}
+.big{font-size:44px;font-weight:900;text-align:center}
+</style></head><body>
+<div id="top"></div><div class="wrap" id="app"></div>
+<script src="kazoku/send.js"></script>
+<script>
+// オリジナル問題（過去問の コピーでは ありません）。[パート, 科目群, 問題, 選択肢5, 正解(1-5), 説明]
+const Q=[
+["A","人間の尊厳と自立・介護の基本","ノーマライゼーションの 説明として、最も 適切な ものを 1つ 選びなさい。",["障害の ある 人を 専門の 施設に 集めて 生活して もらう","障害が あっても 地域で ふつうの 生活が できる 社会を めざす","介護を 家族だけで 行う","高齢者の 医療費を 無料に する","障害者の 仕事を 制限する"],2,"障害の ある 人も ない 人も、地域で いっしょに ふつうの 生活を する 考え方。"],
+["A","人間の尊厳と自立・介護の基本","社会福祉士及び介護福祉士法で、介護福祉士の 義務として 定められて いる ものを 1つ 選びなさい。",["夜勤を する 義務","秘密保持義務","施設に 住む 義務","毎年 試験を 受ける 義務","医療行為を すべて 行う 義務"],2,"仕事で 知った 秘密は、仕事を やめた あとも 話しては いけない。"],
+["A","社会の理解","介護保険制度の 保険者として、正しい ものを 1つ 選びなさい。",["国","都道府県","市町村（特別区を 含む）","会社","介護施設"],3,"介護保険を 運営する（保険者）のは 市町村。"],
+["A","社会の理解","介護保険の 第1号被保険者は 何歳 以上か、正しい ものを 1つ 選びなさい。",["40歳 以上","50歳 以上","60歳 以上","65歳 以上","75歳 以上"],4,"第1号＝65歳 以上、第2号＝40〜64歳で 医療保険に 入って いる 人。"],
+["A","人間関係とコミュニケーション・コミュニケーション技術","「開かれた 質問」として、最も 適切な ものを 1つ 選びなさい。",["「ごはんは 食べましたか」","「痛いですか」","「今日は どんな 一日でしたか」","「お茶で いいですか」","「眠いですか」"],3,"「はい・いいえ」で 答えられない、自由に 話せる 質問が 開かれた 質問。"],
+["A","人間関係とコミュニケーション・コミュニケーション技術","非言語的コミュニケーションに あたる ものを 1つ 選びなさい。",["手紙","メール","表情","電話の 話","日記"],3,"表情・身ぶり・目線など、ことば 以外で 伝える もの。"],
+["A","生活支援技術","右片麻痺の 人が 上着を 着る ときの 支援として、最も 適切な ものを 1つ 選びなさい。",["左手から 着る","右手から 着る","両手を 同時に 着る","寝たまま 着る","着替えは しない"],2,"脱健着患：ぬぐのは 健側（左）から、着るのは 患側（右）から。"],
+["A","生活支援技術","左片麻痺の 人が 杖で 歩く とき（3動作歩行）の 順番として、正しい ものを 1つ 選びなさい。",["左足 → 杖 → 右足","杖 → 右足 → 左足","杖 → 左足 → 右足","右足 → 左足 → 杖","左足 → 右足 → 杖"],3,"杖は 健側（右手）に 持ち、杖 → 患側（左足）→ 健側（右足）の 順。"],
+["B","こころとからだのしくみ","マズローの 欲求階層説で、いちばん 上の 欲求を 1つ 選びなさい。",["生理的欲求","安全の欲求","所属・愛情の欲求","承認の欲求","自己実現の欲求"],5,"生理的 → 安全 → 所属・愛情 → 承認 → 自己実現。"],
+["B","こころとからだのしくみ","あおむけ（仰臥位）で 寝て いる とき、褥瘡が 最も できやすい 部位を 1つ 選びなさい。",["耳","ひじ","仙骨部","ひざ","足の 指"],3,"あおむけでは 仙骨部（おしりの 骨の 所）が いちばん できやすい。"],
+["B","発達と老化の理解","年を とっても 低下しにくい 能力を 1つ 選びなさい。",["流動性知能","結晶性知能","聴力","視力","筋力"],2,"経験から 身に つく 結晶性知能は、年を とっても 保たれやすい。"],
+["B","発達と老化の理解","高齢者の 脱水の 特徴として、最も 適切な ものを 1つ 選びなさい。",["のどの 渇きを 強く 感じる","のどの 渇きを 感じにくい","体の 水分が 若い 人より 多い","汗を たくさん かく","尿が 多く 出る"],2,"高齢者は のどの 渇きを 感じにくく、体の 水分も 少ないので 脱水に なりやすい。"],
+["B","認知症の理解","日本で 最も 多い 認知症を 1つ 選びなさい。",["血管性認知症","レビー小体型認知症","前頭側頭型認知症","アルツハイマー型認知症","若年性認知症"],4,"いちばん 多いのは アルツハイマー型認知症。"],
+["B","認知症の理解","レビー小体型認知症の 特徴として、最も 適切な ものを 1つ 選びなさい。",["幻視が 見られる","まだら認知症","性格が 変わる・同じ 行動を くりかえす","急に 発症して すぐ 治る","子どもに 多い"],1,"実際に ない ものが 見える 幻視や、パーキンソン症状が 特徴。"],
+["B","障害の理解","ICF（国際生活機能分類）の「参加」に あたる ものを 1つ 選びなさい。",["手足の 筋力","歩く こと","地域の 行事に 出る こと","住宅の 段差","年齢"],3,"参加＝社会や 地域の 活動に かかわる こと。歩く ことは「活動」。"],
+["B","障害の理解","視覚障害の ある 人に 食事の 位置を 伝える 方法として、最も 適切な ものを 1つ 選びなさい。",["「あっちです」と 指さす","時計の 文字盤に たとえて 伝える","何も 言わない","色で 説明する","全部 混ぜて 出す"],2,"クロックポジション：「3時の 所に みそ汁が あります」のように 伝える。"],
+["B","医療的ケア","口腔内の 喀痰吸引で、吸引チューブを 入れて よい 範囲として、正しい ものを 1つ 選びなさい。",["咽頭の 手前まで","気管の 中まで","胃の 中まで","肺の 中まで","食道の 中まで"],1,"介護職が 行う 口腔内吸引は、咽頭の 手前まで。"],
+["B","医療的ケア","経管栄養を 行う ときの 姿勢として、最も 適切な ものを 1つ 選びなさい。",["うつぶせ","あおむけで 頭を 低く する","上半身を 起こす（半座位）","横向きで 足を 高く する","立った まま"],3,"逆流を ふせぐ ため、上半身を 30〜45度 起こす。"],
+["C","介護過程","介護過程で 最初に 行う ことを 1つ 選びなさい。",["評価","実施","アセスメント（情報収集と 分析）","計画の 実施","記録の 廃棄"],3,"アセスメント → 計画 → 実施 → 評価 の 順。"],
+["C","介護過程","介護計画の 目標の 書き方として、最も 適切な ものを 1つ 選びなさい。",["主語を 介護福祉士に する","主語を 利用者に する","主語を 家族に する","目標は 書かない","できるだけ あいまいに 書く"],2,"目標の 主語は 利用者。具体的で、できたか はかれる ように 書く。"],
+["C","総合問題","【事例】Aさん（82歳、女性）は アルツハイマー型認知症。夕方に なると「家に 帰る」と 言って 落ち着かなく なる。介護福祉士の 対応として、最も 適切な ものを 1つ 選びなさい。",["「ここが 家です」と 強く 言う","部屋に かぎを かける","話を 聞いて、気持ちに よりそう","無視する","すぐ 薬を 飲ませる"],3,"否定や 拘束は しない。理由や 気持ちを 聞いて よりそう。"],
+["C","総合問題","【事例】Bさん（75歳、男性）は 脳梗塞の あと、左片麻痺が ある。ベッドから 車いすに 移る ときの 車いすの 置き方として、最も 適切な ものを 1つ 選びなさい。",["左側（患側）に 置く","右側（健側）に 置く","ベッドから 遠くに 置く","ブレーキを かけない","足台を 下げた まま 置く"],2,"車いすは 健側（右）に 置き、ブレーキを かけ、足台を 上げる。"]];
+const PART={A:"Aパート",B:"Bパート",C:"Cパート"},MIN={A:14,B:18,C:7};
+const app=document.getElementById("app"),hdr=document.getElementById("top");
+let ANS={},MODE="home",PI=0,TL=0,TM=null,T0=0;const PARTS=["A","B","C"];
+function home(){hdr.innerHTML="";app.innerHTML=`<a class="back" href="./">‹ 先生の部屋</a><h1>📝 ミニ模試</h1><div class="sub">本番と 同じ 形の 練習（22問）。11の 科目群から 2問ずつ。<br>※ オリジナル問題です（過去問では ありません）。本番と 同じく ふりがな なし。<span class="mm">စာမေးပွဲ ပုံစံ လေ့ကျင့်ခန်း (မေးခွန်း ၂၂)</span></div>
+<div class="card"><table><tr><th>パート</th><th>問題</th><th>時間</th></tr>${PARTS.map(p=>`<tr><td><span class="pt ${p}">${PART[p]}</span></td><td>${Q.filter(q=>q[0]===p).length}問</td><td>${MIN[p]}分</td></tr>`).join("")}<tr><td><b>合計</b></td><td><b>22問</b></td><td><b>39分</b></td></tr></table>
+<div class="sub" style="margin-top:8px">本番は 125問・約220分。1問 約1分45秒の ペースです。<br>合格の 目安：<b>60% 以上</b> ＋ <b>11の 科目群 全部で 1点 以上</b></div>
+<button class="btn" onclick="start()">▶ はじめる（Aパートから）</button></div>`}
+function start(){ANS={};PI=0;T0=Date.now();part()}
+function part(){const p=PARTS[PI];MODE="part";TL=MIN[p]*60;scrollTo(0,0);
+ const qs=Q.map((q,i)=>[q,i]).filter(x=>x[0][0]===p);
+ app.innerHTML=qs.map(([q,i])=>`<div class="q"><div class="h">問題 ${i+1}　${q[1]}</div><div class="s">${q[2]}</div>${q[3].map((c,k)=>`<label id="l${i}_${k}"><input type="radio" name="q${i}" onchange="pick(${i},${k})"><span>${k+1}　${c}</span></label>`).join("")}</div>`).join("")+`<button class="btn" onclick="endPart()">${PI<2?`✅ ${PART[p]} おわり → 次の パートへ`:"✅ おわり → 結果を 見る"}</button>`;
+ clearInterval(TM);TM=setInterval(()=>{TL--;tick();if(TL<=0){alert("時間です！");endPart()}},1000);tick()}
+function tick(){const p=PARTS[PI];hdr.innerHTML=`<div class="top"><span><span class="pt ${p}">${PART[p]}</span> ${Object.keys(ANS).filter(i=>Q[i][0]===p).length}/${Q.filter(q=>q[0]===p).length}</span><span class="tm ${TL<120?"low":""}">⏱ ${String(Math.floor(TL/60)).padStart(2,"0")}:${String(TL%60).padStart(2,"0")}</span></div>`}
+function pick(i,k){ANS[i]=k+1;document.querySelectorAll(`[id^=l${i}_]`).forEach((l,j)=>l.classList.toggle("on",j===k));tick()}
+function endPart(){clearInterval(TM);const p=PARTS[PI];const left=Q.filter((q,i)=>q[0]===p&&!ANS[i]).length;
+ if(TL>0&&left&&!confirm(`まだ ${left}問 答えて いません。次へ 進みますか？`)){TM=setInterval(()=>{TL--;tick();if(TL<=0)endPart()},1000);return}
+ PI++;if(PI<3)part();else result()}
+function result(){hdr.innerHTML="";scrollTo(0,0);const ok=Q.map((q,i)=>ANS[i]===q[4]);const sc=ok.filter(x=>x).length;
+ const groups=[...new Set(Q.map(q=>q[1]))],zero=groups.filter(g=>!Q.some((q,i)=>q[1]===g&&ok[i]));
+ const ps=PARTS.map(p=>{const ids=Q.map((q,i)=>i).filter(i=>Q[i][0]===p);const s=ids.filter(i=>ok[i]).length;return[p,s,ids.length]});
+ const pass=sc>=Math.ceil(22*.6)&&!zero.length;
+ window.RES=n=>`【ミニ模試】介護福祉士\n名前：${n}\n結果：${sc} / 22\n${ps.map(x=>PART[x[0]]+" "+x[1]+"/"+x[2]).join("・")}\n${zero.length?"0点の 科目群："+zero.join("、"):"0点の 科目群 なし"}\n${new Date().toLocaleDateString("ja-JP")}`;
+ app.innerHTML=`<div class="card"><div class="big">${pass?"🎉":"💪"} ${sc} / 22</div><div style="text-align:center;font-weight:800;color:${pass?"#2f9e44":"#e03131"}">${pass?"合格ライン（60%＋全科目群）クリア！":"まだ 合格ラインに とどいて いません"}</div>
+ <table style="margin-top:10px"><tr><th>パート</th><th>点</th><th>目安（60%）</th></tr>${ps.map(x=>`<tr><td><span class="pt ${x[0]}">${PART[x[0]]}</span></td><td><b>${x[1]} / ${x[2]}</b></td><td>${x[1]>=Math.ceil(x[2]*.6)?"⭕":"あと "+(Math.ceil(x[2]*.6)-x[1])+"点"}</td></tr>`).join("")}</table>
+ ${zero.length?`<div class="ex" style="background:#fff5f5;margin-top:10px">⚠️ <b>0点の 科目群</b>：${zero.join("、")}<br>本番では 1つでも 0点が あると 不合格です！</div>`:`<div class="ex" style="background:#ebfbee;margin-top:10px">✅ 0点の 科目群は ありません</div>`}
+ ${sendBox("RES")}</div>
+ <div class="sub" style="font-weight:800">答えと 説明</div>`+Q.map((q,i)=>`<div class="q"><div class="h">問題 ${i+1}　<span class="pt ${q[0]}">${q[0]}</span> ${q[1]}</div><div class="s">${q[2]}</div>${q[3].map((c,k)=>`<label class="${k+1===q[4]?"ok":ANS[i]===k+1?"ng":""}"><span>${k+1}　${c}${k+1===q[4]?" ✅":ANS[i]===k+1?" ❌":""}</span></label>`).join("")}<div class="ex">💡 ${q[5]}</div></div>`).join("")+`<button class="btn" onclick="home()">🔁 もう一度</button>`}
+home();
+</script></body></html>

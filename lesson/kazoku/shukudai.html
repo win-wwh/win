@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>宿題：親族・家族・世帯</title><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#f3f0ff;color:#241f3a;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.mm{font-family:"Noto Sans Myanmar","Myanmar Sangam MN",sans-serif;color:#6741d9;font-size:13px;line-height:1.7;display:block}
+.wrap{max-width:600px;margin:auto;padding:14px 14px 60px}a.back{color:#7048e8;font-weight:800;text-decoration:none}
+h1{font-size:23px;margin:6px 0 2px}.sub{color:#6c6488;font-size:13px;line-height:1.7;margin-bottom:12px}
+.card{background:#fff;border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:0 2px 10px #0000000d}
+.hd{display:flex;align-items:center;gap:10px;font-weight:900;font-size:16px}.hd .n{flex:none;width:30px;height:30px;border-radius:50%;background:#7048e8;color:#fff;display:flex;align-items:center;justify-content:center}.hd .ok{margin-left:auto;font-size:22px}
+.yr{display:grid;grid-template-columns:1fr 1.2fr 28px;gap:8px;align-items:center;margin:6px 0}.yr b{font-size:17px}.yr input{font-size:16px;padding:8px;border-radius:10px;border:2px solid #e5dbff;width:100%;font-family:inherit}.yr input.good{border-color:#2f9e44;background:#ebfbee}.yr input.bad{border-color:#e03131;background:#fff5f5}
+.ck{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:#f8f9fa;margin:6px 0;text-decoration:none;color:inherit}.ck input{transform:scale(1.4)}.ck a{margin-left:auto;color:#7048e8;font-weight:800;text-decoration:none;font-size:14px}
+textarea{width:100%;min-height:80px;font-size:16px;padding:10px;border-radius:12px;border:2px solid #e5dbff;font-family:inherit}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:900;background:#7048e8;color:#fff;margin-top:10px;font-family:inherit}.btn.line{background:#06c755}.btn.g{background:#e5dbff;color:#5f3dc4}
+.prog{height:12px;background:#e5dbff;border-radius:6px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:#7048e8}
+input[type=text].nm{font-size:16px;padding:10px;border-radius:10px;border:2px solid #e5dbff;width:100%;font-family:inherit}
+</style></head><body><div class="wrap">
+<a class="back" href="seito.html">‹ もどる</a><h1>📒 ④ 宿題</h1><div class="sub">親族・家族・世帯 ／ 4つ ぜんぶ やって、最後に 先生に 送ろう<span class="mm">အိမ်စာ ၄ ခု လုပ်ပြီး ဆရာ့ဆီ ပို့ပါ</span></div>
+<div class="prog"><i id="pg"></i></div>
+<div class="card"><div class="hd"><span class="n">1</span>自分の 家族の 図を かこう<span class="ok" id="o1"></span></div>
+<div style="font-size:14.5px;line-height:1.8;margin-top:6px">紙に 自分の 家族の 図を かいて、<b>親等の 数字</b>を 書こう。<br>本人＝青、直系＝緑、傍系＝オレンジ、姻族＝ピンク<span class="mm">စက္ကူပေါ် မိသားစု ပုံ ဆွဲ၊ 親等 နံပါတ် ရေး၊ ဓာတ်ပုံ ရိုက်ပြီး ဆရာ့ဆီ ပို့</span></div>
+<label class="ck"><input type="checkbox" id="c1" onchange="save()"> かいた（写真を とって LINE で 先生に 送る）</label></div>
+<div class="card"><div class="hd"><span class="n">2</span>読みを ひらがなで 書こう<span class="ok" id="o2"></span></div><div class="mm">ဖတ်နည်းကို ひらがな နဲ့ ရေးပါ</div><div id="yomi"></div></div>
+<div class="card"><div class="hd"><span class="n">3</span>アプリで 練習しよう<span class="ok" id="o3"></span></div><div class="mm">အက်ပ်နဲ့ လေ့ကျင့်ပါ</div><div id="apps"></div></div>
+<div class="card"><div class="hd"><span class="n">4</span>わからない ことを 1つ 書こう<span class="ok" id="o4"></span></div><div class="mm">မသိတာ တစ်ခု ရေးပါ</div><textarea id="q4" placeholder="例：配偶者の いとこが 親族じゃない 理由が わからない" oninput="save()"></textarea></div>
+<div class="card"><b>📤 先生に 送る</b><span class="mm">ဆရာ့ဆီ ပို့ရန်</span><input class="nm" type="text" id="nm" placeholder="名前（例：Aung）" oninput="save()" style="margin-top:6px"><button class="btn line" onclick="send()">LINE などで 宿題を 送る</button></div>
+</div>
+<script src="send.js"></script>
+<script>
+const Y=[["親等","しんとう"],["姻族","いんぞく"],["配偶者","はいぐうしゃ"],["扶養義務","ふようぎむ"],["定位家族","ていいかぞく"],["創設家族","そうせつかぞく"],["世帯","せたい"],["単独世帯","たんどくせたい"],["平均世帯人員","へいきんせたいじんいん"],["高齢者世帯","こうれいしゃせたい"]];
+const A=[["説明1の 問題","mondai.html?sec=1&back=seito"],["説明2の 問題","mondai.html?sec=2&back=seito"],["説明3の 問題","mondai.html?sec=3&back=seito"],["説明4の 問題","mondai.html?sec=4&back=seito"],["漢字の 読み 練習","yomi.html"],["ゲーム（親等タッチ）","game.html"]];
+const K="shukudai-kazoku";let S={};try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const $=i=>document.getElementById(i);
+$("yomi").innerHTML=Y.map((w,i)=>`<div class="yr"><b>${w[0]}</b><input id="y${i}" placeholder="ひらがな" autocomplete="off" oninput="chk(${i});save()"><span id="m${i}"></span></div>`).join("")+`<button class="btn g" onclick="Y.forEach((_,i)=>chk(i,1))">✅ 答え合わせ</button>`;
+$("apps").innerHTML=A.map((a,i)=>`<label class="ck"><input type="checkbox" id="a${i}" onchange="save()"> ${a[0]}<a href="${a[1]}" onclick="event.stopPropagation()">開く ›</a></label>`).join("");
+function norm(s){return s.replace(/\s/g,"").replace(/[ァ-ン]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))}
+function chk(i,show){const v=norm($("y"+i).value),ok=v===Y[i][1];$("y"+i).classList.toggle("good",!!(ok&&v));$("y"+i).classList.toggle("bad",!!(show&&!ok));$("m"+i).textContent=ok?"⭕":(show&&v?"❌":"")}
+function load(){$("c1").checked=!!S.c1;Y.forEach((_,i)=>{$("y"+i).value=(S.y||[])[i]||"";chk(i)});A.forEach((_,i)=>$("a"+i).checked=!!(S.a||[])[i]);$("q4").value=S.q4||"";$("nm").value=S.nm||getName();prog()}
+function save(){S={c1:$("c1").checked,y:Y.map((_,i)=>$("y"+i).value),a:A.map((_,i)=>$("a"+i).checked),q4:$("q4").value,nm:$("nm").value};try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(S.nm)setName(S.nm);prog()}
+function yOK(){return Y.filter((w,i)=>norm($("y"+i).value)===w[1]).length}
+function prog(){const d=[$("c1").checked,yOK()===Y.length,A.every((_,i)=>$("a"+i).checked),$("q4").value.trim().length>0];["o1","o2","o3","o4"].forEach((o,k)=>$(o).textContent=d[k]?"✅":"");$("pg").style.width=d.filter(x=>x).length/4*100+"%"}
+function send(){const n=$("nm").value.trim();if(!n){alert("名前を 入れて ください");return}save();
+ sendText(`【宿題】親族・家族・世帯\n名前：${n}\n① 家族の 図：${$("c1").checked?"かいた（写真を 送ります）":"まだ"}\n② 読み：${yOK()} / ${Y.length}\n③ アプリ：${A.filter((_,i)=>$("a"+i).checked).map(a=>a[0]).join("、")||"まだ"}\n④ わからない こと：${$("q4").value.trim()||"なし"}\n${new Date().toLocaleDateString("ja-JP")}`)}
+load();
+</script></body></html>

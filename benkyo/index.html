@@ -14,6 +14,8 @@ header{display:flex;align-items:center;gap:12px;margin-bottom:12px}header h1{fon
 a.it{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid #f8eec4;text-decoration:none;color:inherit}a.it .ic{font-size:26px;width:34px;text-align:center}a.it b{font-size:15.5px;display:block}a.it small{font-size:12px;color:#7a6f45}a.it .go{margin-left:auto;color:#f59f00;font-size:20px}
 .howto{background:#fff;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.8;box-shadow:0 3px 0 #f3d97a}
 h2{font-size:16px;margin:16px 0 8px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}.stp{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;border:3px solid var(--c);border-radius:16px;padding:12px 6px 8px;text-decoration:none;color:inherit;background:#fff}.stp .sn{position:absolute;left:8px;top:6px;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}.stp .se{font-size:30px}.stp b{font-size:18px;color:var(--c)}.stp small{font-size:11.5px;color:#7a6f45}.stp .mm{font-size:12px}
+.oth{padding:4px 14px;font-size:12px;font-weight:800;color:#7a6f45;border-top:1px solid #f8eec4}
 </style></head><body><div class="wrap">
 <header><span style="font-size:44px">🎒</span><h1>勉強の部屋<small class="mm">လေ့လာရေး အခန်း</small></h1></header>
 <div class="cd"><span style="font-size:34px">⏳</span><span>2028年1月の 介護福祉士 試験まで<br><b id="cd"></b><span class="mm" style="color:#fff">စာမေးပွဲအထိ</span></span></div>
@@ -23,7 +25,7 @@ h2{font-size:16px;margin:16px 0 8px}
 <a class="qb" href="../lesson/moshi.html"><span>📝</span><b>ミニ模試</b><small>本番と 同じ 形</small></a>
 <a class="qb" href="../lesson/jirei.html"><span>📖</span><b>事例問題の 読み方</b><small>総合問題の コツ</small></a>
 </div>
-<h2>📚 授業 <span class="mm" style="display:inline">သင်ခန်းစာများ</span></h2>
+<h2>📚 授業 <span class="mm" style="display:inline">သင်ခန်းစာများ</span></h2><div class="sub" style="font-size:13px;color:#7a6f45;margin:-4px 0 8px">授業ごとに ①言葉 → ②説明 → ③問題 → ④宿題 の 順番で 勉強しよう<span class="mm">① → ② → ③ → ④ အစဉ်လိုက် လေ့လာပါ</span></div>
 <div id="list"></div>
 <div class="howto">📱 <b>ホーム画面に 入れよう</b>：Safari の 共有ボタン（□↑）→「ホーム画面に 追加」<span class="mm">Safari မျှဝေ ခလုတ် → ပင်မမျက်နှာပြင်သို့ ထည့်</span>
 <br>📤 問題や ゲームの 最後に、名前を 入れて 先生に 結果を 送って ください<span class="mm">ပြီးရင် ဆရာ့ဆီ ရလဒ် ပို့ပါ</span></div>
@@ -31,5 +33,7 @@ h2{font-size:16px;margin:16px 0 8px}
 <script src="../lesson/lessons.js"></script>
 <script>
 document.getElementById("cd").textContent="あと 約"+Math.ceil((Date.parse("2028-01-23")-Date.now())/864e5)+"日";
-document.getElementById("list").innerHTML=LESSONS.map(L=>`<div class="les"><div class="hd"><small>${L.ch}</small><b>${L.title}</b><span class="mm">${L.mm}</span></div>${L.items.filter(i=>i.send).map(i=>`<a class="it" href="../lesson/${i.url}"><span class="ic">${i.icon}</span><span><b>${i.t}</b><small>${i.s||""}</small></span><span class="go">›</span></a>`).join("")}</div>`).join("");
+const SMM={"言葉":"စကားလုံး","説明":"ရှင်းလင်းချက်","問題":"မေးခွန်း","宿題":"အိမ်စာ"},SC=["#2f9e8f","#1c7ed6","#f08c00","#7048e8"];
+const stepUrls=L=>(L.steps||[]).map(x=>x[3]);
+document.getElementById("list").innerHTML=LESSONS.map(L=>`<div class="les"><div class="hd"><small>${L.ch}</small><b>${L.title}</b><span class="mm">${L.mm}</span></div>${L.steps?`<div class="steps">${L.steps.map((st,k)=>`<a class="stp" href="../lesson/${st[3]}" style="--c:${SC[k]}"><span class="sn">${k+1}</span><span class="se">${st[2]}</span><b>${st[0]}</b><small>${st[1]}</small><span class="mm">${SMM[st[0]]}</span></a>`).join("")}</div><div class="oth">そのほか</div>`:""}${L.items.filter(i=>i.send&&!stepUrls(L).some(u=>u.split("?")[0]===i.url)).map(i=>`<a class="it" href="../lesson/${i.url}"><span class="ic">${i.icon}</span><span><b>${i.t}</b><small>${i.s||""}</small></span><span class="go">›</span></a>`).join("")}</div>`).join("");
 </script></body></html>

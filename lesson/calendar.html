@@ -14,31 +14,45 @@ h1{font-size:23px;margin:6px 0 2px}.sub{color:#5c6b6b;font-size:13px;line-height
 .A{background:#1c7ed6}.B{background:#f08c00}.C{background:#7048e8}.X{background:#e03131}.G{background:#2f9e8f}
 a.ls{display:inline-block;background:#e6fcf5;color:#087f5b;border-radius:8px;padding:3px 8px;font-size:12.5px;font-weight:800;text-decoration:none;margin-top:4px}
 .leg{font-size:12.5px;margin-bottom:10px}
+.parts{display:grid;gap:8px;margin-bottom:10px}.pc{border-radius:14px;padding:10px 12px;color:#1f2a2a;border-left:8px solid}.pA{background:#e7f5ff;border-color:#1c7ed6}.pB{background:#fff4e6;border-color:#f08c00}.pC{background:#f3f0ff;border-color:#7048e8}
+.ph{display:flex;align-items:center;gap:8px}.ph b{font-size:17px}.pl{width:28px;height:28px;border-radius:50%;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}.pA .pl{background:#1c7ed6}.pB .pl{background:#f08c00}.pC .pl{background:#7048e8}.pq{margin-left:auto;font-weight:900;font-size:14px}
+.ps{font-size:13px;line-height:1.6;margin-top:4px}.pm{font-size:13px;font-weight:800;margin-top:2px}
+.bar{display:flex;border-radius:10px;overflow:hidden;height:26px;font-size:12px;font-weight:900;color:#fff}.bar i{font-style:normal;display:flex;align-items:center;justify-content:center}.bA{background:#1c7ed6}.bB{background:#f08c00}.bC{background:#7048e8}.bG{background:#2f9e8f}
+.barl{display:flex;justify-content:space-between;font-size:11px;color:#7a8888;margin-top:2px}
+.m.pa{border-left-color:#1c7ed6}.m.pb{border-left-color:#f08c00}.m.pcc{border-left-color:#7048e8}.m.pg{border-left-color:#2f9e8f}
+.m .pn{display:inline-block;font-size:12px;font-weight:900;border-radius:6px;padding:0 6px;color:#fff;margin-bottom:2px}
 </style></head><body><div class="wrap">
 <a class="back" href="./">‹ 先生の部屋</a><h1>🗓 授業カレンダー</h1>
 <div class="sub">2027年1月から 2028年1月の 試験（第40回）までの 1年間の 授業の 予定（例）。問題の 数が 多い 科目に 時間を 多く しています。<span class="mm">၂၀၂၈ ဇန်နဝါရီ စာမေးပွဲအထိ သင်ခန်းစာ အစီအစဉ် (ဥပမာ)</span></div>
 <div class="cd" id="cd"></div>
-<div class="leg"><span class="tag A">A</span>Aパート <span class="tag B">B</span>Bパート <span class="tag C">C</span>Cパート <span class="tag X">!</span>大切な 手続き　（数字＝問題の 数）</div>
+<div class="parts">
+<div class="pc pA"><div class="ph"><span class="pl">A</span><b>Aパート</b><span class="pq">60問・午前</span></div><div class="ps">人間の尊厳と自立・介護の基本・社会の理解・コミュニケーション・<b>生活支援技術</b></div><div class="pm">📅 1月〜6月に 勉強</div></div>
+<div class="pc pB"><div class="ph"><span class="pl">B</span><b>Bパート</b><span class="pq">45問・午後</span></div><div class="ps">こころとからだ・発達と老化・認知症・障害・医療的ケア</div><div class="pm">📅 7月〜9月に 勉強</div></div>
+<div class="pc pC"><div class="ph"><span class="pl">C</span><b>Cパート</b><span class="pq">20問・午後</span></div><div class="ps">介護過程・総合問題（事例）</div><div class="pm">📅 10月に 勉強</div></div>
+</div>
+<div class="bar"><i class="bA" style="flex:6">A</i><i class="bB" style="flex:3">B</i><i class="bC" style="flex:1">C</i><i class="bG" style="flex:3">全部</i></div>
+<div class="barl"><span>1月</span><span>7月</span><span>10月</span><span>11月〜1月</span></div>
+<div class="sub" style="margin-top:4px">合格した パートは 次の 2年 受けなくて いい（パート合格）<span class="mm">A・B・C ပိုင်း ၃ ပိုင်း — အောင်တဲ့ ပိုင်း ၂ နှစ် မဖြေရ</span></div>
 <div id="list"></div>
 <div class="sub">※ 試験の 日にちは 第40回の 発表（2027年7月ごろ）で 決まります。授業が ふえたら、ここに リンクが 出ます。</div>
 </div>
 <script>
 const M=[
-["2027-01","1月","社会の理解 ①",[["A","社会の理解 12"]],"親族・家族・世帯（スタート！）",[["親族・家族・世帯","kazoku/"]]],
-["2027-02","2月","社会の理解 ②",[["A","社会の理解 12"]],"介護保険・障害者総合支援法・社会保障",[]],
+["2027-01","1月","社会の理解 ①",[["A","社会の理解 12問"]],"親族・家族・世帯（スタート！）",[["親族・家族・世帯","kazoku/"]]],
+["2027-02","2月","社会の理解 ②",[["A","社会の理解 12問"]],"介護保険・障害者総合支援法・社会保障",[]],
 ["2027-03","3月","人間の尊厳と自立・介護の基本",[["A","2＋10"],["X","実務者研修を 終わらせる"]],"尊厳・自立・介護福祉士の 義務・介護の サービス",[]],
 ["2027-04","4月","人間関係とコミュニケーション・コミュニケーション技術",[["A","4＋6"]],"傾聴・質問の しかた・記録と 報告",[]],
-["2027-05","5月","生活支援技術 ①",[["A","生活支援技術 26（いちばん 多い）"]],"移動・移乗・食事・入浴",[]],
-["2027-06","6月","生活支援技術 ②",[["A","生活支援技術 26"]],"排泄・着替え・睡眠・家事・終末期",[]],
+["2027-05","5月","生活支援技術 ①",[["A","生活支援技術 26問（いちばん 多い）"]],"移動・移乗・食事・入浴",[]],
+["2027-06","6月","生活支援技術 ②",[["A","生活支援技術 26問"]],"排泄・着替え・睡眠・家事・終末期",[]],
 ["2027-07","7月","こころとからだのしくみ",[["B","12"],["X","第40回の 発表・受験の手引"]],"からだの しくみ・こころの しくみ",[]],
 ["2027-08","8月","発達と老化の理解・認知症の理解",[["B","8＋10"],["X","申し込み！（8月〜9月）"]],"老化・高齢者の 病気・認知症の 種類と 対応",[]],
 ["2027-09","9月","障害の理解・医療的ケア",[["B","10＋5"],["X","申し込み しめきり"]],"障害の 種類・ICF・喀痰吸引・経管栄養",[]],
 ["2027-10","10月","介護過程・総合問題",[["C","8＋12"]],"アセスメント・計画・実施・評価・事例問題の 読み方",[]],
-["2027-11","11月","過去問・模擬試験 ①",[["G","全パート"]],"時間を はかって 125問・0点の 科目群を なくす",[["ミニ模試","moshi.html"]]],
-["2027-12","12月","模擬試験 ②・まとめ",[["G","全パート"],["X","受験票が とどく"]],"苦手な 科目・まとめシートで 復習",[]],
+["2027-11","11月","過去問・模擬試験 ①",[["G","A・B・C 全部"]],"時間を はかって 125問・0点の 科目群を なくす",[["ミニ模試","moshi.html"]]],
+["2027-12","12月","模擬試験 ②・まとめ",[["G","A・B・C 全部"],["X","受験票が とどく"]],"苦手な 科目・まとめシートで 復習",[]],
 ["2028-01","1月","最後の 練習 → 試験！",[["X","試験（1月 下旬）"]],"体調を ととのえて、受験票と 持ち物を 確認",[]]];
 const now=new Date(Date.now()+9*36e5).toISOString().slice(0,7);
-document.getElementById("list").innerHTML=(now<M[0][0]?`<div class="m now"><div class="d">今</div><div class="c"><div class="t">準備の 月</div><div class="n">1月から 授業が はじまります。本・ノートを 用意して、生徒に カレンダーを 送りましょう。</div></div></div>`:"")+M.map(m=>`<div class="m ${m[0]===now?"now":m[0]<now?"done":""}"><div class="d">${m[1]}<small>${m[0].slice(0,4)}年</small>${m[0]===now?'<small style="color:#f08c00">◀ 今月</small>':""}</div><div class="c"><div class="t">${m[2]}</div><div>${m[3].map(t=>`<span class="tag ${t[0]}">${t[1]}</span>`).join("")}</div><div class="n">${m[4]}</div>${m[5].map(l=>`<a class="ls" href="${l[1]}">📚 ${l[0]} ›</a>`).join(" ")}</div></div>`).join("");
+document.getElementById("list").innerHTML=(now<M[0][0]?`<div class="m now"><div class="d">今</div><div class="c"><div class="t">準備の 月</div><div class="n">1月から 授業が はじまります。本・ノートを 用意して、生徒に カレンダーを 送りましょう。</div></div></div>`:"")+M.map(m=>`<div class="m ${({A:"pa",B:"pb",C:"pcc",G:"pg"})[(m[3].find(t=>t[0]!=="X")||[""])[0]]||""} ${m[0]===now?"now":m[0]<now?"done":""}"><div class="d">${m[1]}<small>${m[0].slice(0,4)}年</small>${m[0]===now?'<small style="color:#f08c00">◀ 今月</small>':""}</div><div class="c"><div class="t">${m[2]}</div><div>${m[3].map(t=>`<span class="tag ${t[0]}">${t[0]==="A"||t[0]==="B"||t[0]==="C"?t[0]+"パート：":""}${t[1]}${/^[0-9＋+ ]+$/.test(t[1])?"問":""}</span>`).join("")}</div><div class="n">${m[4]}</div>${m[5].map(l=>`<a class="ls" href="${l[1]}">📚 ${l[0]} ›</a>`).join(" ")}</div></div>`).join("");
 const d=Math.ceil((Date.parse("2028-01-23")-Date.now())/864e5);
 document.getElementById("cd").innerHTML=`2028年1月の 試験まで（目安）<b>あと 約${d}日</b><span style="font-size:13px">ပြင်ဆင်ချိန် ရက်</span>`;
 </script></body></html>
